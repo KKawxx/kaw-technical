@@ -1,47 +1,17 @@
 # Typography Specification
-## KAW. Personal Portfolio — Draft
+## KAW. Personal Portfolio — Approved Role System
 
-**Status:** Pending final selection  
-**Typography direction:** Modern Sans + Monospace
+**Status:** Roles approved; exact font files require glyph/performance verification.  
+**Source of truth:** `DESIGN_SYSTEM.md`
 
-## 1. Portfolio Direction
+| Role | Use | Character |
+|---|---|---|
+| Display | Hero, page titles, major headings | Bold, expressive sans-serif; condensed where useful |
+| Reading | Paragraphs and Knowledge articles | Highly legible sans-serif, comfortable line-height |
+| Technical | Metadata, dates, tags, indices and code | Monospace |
 
-The Portfolio should combine:
-- A modern sans-serif family for body text, headings and UI.
-- A monospace family for technical labels, code-related metadata, section numbers or small editorial accents.
+Preferred starting candidates: IBM Plex Sans for Display/Reading and IBM Plex Mono for Technical. These are candidates, not a mandate to sacrifice Thai support. Verify Thai and Latin glyph coverage, weights, punctuation, numerals, loading cost and Next.js font optimization. If coverage is insufficient, choose a Thai-capable alternative while retaining the three-role system.
 
-## 2. Candidate Pairing
+Define responsive Display/H1/H2/H3, Body, Caption, Navigation, Eyebrow/Metadata and Code styles with deliberate sizes, line heights, weights, tracking and measure. Avoid tiny uppercase labels and decorative type that reduces legibility.
 
-Proposed pairing for evaluation:
-- IBM Plex Sans
-- IBM Plex Mono
-
-This is a recommendation, not an approved final decision. Do not treat these fonts as locked until the owner confirms them.
-
-## 3. Evaluation Criteria
-
-Evaluate candidate fonts for:
-- Thai and Latin glyph coverage if Thai content is used
-- Readability at small sizes
-- Long-form technical article readability
-- Heading character and weight range
-- Numerals and punctuation
-- Performance and loading strategy
-- Compatibility with Next.js font optimization
-
-## 4. Typography System — To Be Defined
-
-The final implementation should define:
-- Display / Hero
-- H1, H2, H3
-- Body
-- Small / Caption
-- Navigation
-- Metadata / Eyebrow
-- Monospace / Code
-
-Exact font sizes, line heights, weights and letter spacing are pending visual review.
-
-## 5. AI Implementation Rule
-
-AI must not silently finalize a font family or typography scale. It may propose a preview using IBM Plex Sans + IBM Plex Mono, but must label it as provisional and request approval before treating it as final.
+AI must inspect the existing font setup, verify Thai/Latin rendering in browser screenshots, preserve readable long-form content and report font/package/configuration changes. Do not silently add dependencies.

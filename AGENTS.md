@@ -1,3 +1,19 @@
+<!-- BEGIN: KAW-project-agent-rules -->
+
+# KAW. Repository Agent Rules
+
+Before changing files, read `00-Master-Instructions.md`, `Master-Project-Brief.md`, the relevant technical specification and phase prompt. For every visual/UI task, read `DESIGN_SYSTEM.md`.
+
+## Visual source of truth
+Approved direction: **Neo-Brutalism × Retro Anime × Swiss Technical Editorial**. `DESIGN_SYSTEM.md` is the single source of truth for palette, typography, layout, components, motion, responsive behavior and accessibility. Update stale supporting documents when they conflict. Do not reintroduce generic Dark Tech Editorial or the former charcoal/terracotta palette.
+
+## Architecture protection
+Preserve existing Next.js App Router, TypeScript, JSON/MDX content responsibilities, Zod schemas/types/validation, content loaders/query services, MDX rendering/security, routes, slugs and publication behavior. Visual work belongs in presentation components, CSS and semantic tokens. Do not add CMS, database, authentication or admin dashboard.
+
+Do not invent personal facts or expose confidential employer/customer information, credentials, private IPs or production configurations. Inspect before editing, run relevant checks and report only verified results.
+
+<!-- END: KAW-project-agent-rules -->
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

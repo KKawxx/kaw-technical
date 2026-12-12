@@ -1,49 +1,38 @@
-# KAW. Personal Portfolio — Documentation Package
+# KAW. Personal Portfolio
 
-เอกสารชุดนี้รวบรวมข้อกำหนดและข้อสรุปสำหรับพัฒนาเว็บไซต์ KAW. Personal Portfolio จากการวางแผนในบทสนทนา
+Personal portfolio and technical knowledge base for Network Engineering, Network Security and Infrastructure.
 
-## โครงสร้าง
+## Documentation map
 
-```text
-KAW-Portfolio-Documentation/
-├── README.md
-├── 01-Project-Overview/
-│   └── Master-Project-Brief.md
-├── 02-Information-Architecture/
-│   └── Information-Architecture.md
-├── 03-Design-System/
-│   ├── Design-Direction.md
-│   ├── Brand-Color-System.md
-│   └── Typography-Specification.md
-├── 04-Content-Schema/
-│   └── Content-Schema-Specification.md
-├── 05-Technical-Specification/
-│   └── Technical-Schema-Implementation.md
-└── 06-AI-Prompts/
-    ├── 00-Master-Instructions.md
-    ├── 01-Project-Setup.md
-    ├── 02-Schema-Foundation.md
-    ├── 03-Content-Engine.md
-    ├── 04-UI-Implementation.md
-    └── 05-Testing-Deployment.md
-```
+| File | Purpose |
+|---|---|
+| `Master-Project-Brief.md` | Project goals, scope and stack |
+| `Information-Architecture.md` | Navigation, page hierarchy and routes |
+| `DESIGN_SYSTEM.md` | Single source of truth for visual design |
+| `Design-Direction.md` | Art-direction overview |
+| `Brand-Color-System.md` | Semantic color tokens |
+| `Typography-Specification.md` | Typography roles and font evaluation |
+| `Content-Schema-Specification.md` | JSON/MDX content contracts |
+| `Technical-Schema-Implementation.md` | Technical implementation rules |
+| `00-Master-Instructions.md` | Project-wide AI instructions |
+| `01-Project-Setup.md` – `05-Testing-Deployment.md` | Phase-specific AI prompts |
+| `docs/MDX-GUIDE.md` | MDX authoring and security |
+| `docs/CONTENT-INTEGRATION.md` | Content routes and integration |
+| `AGENTS.md` | Repository agent entry point and generated Next.js rules |
 
-## วิธีใช้
+## AI workflow
+1. Read `AGENTS.md` and `00-Master-Instructions.md`.
+2. Read the project brief, Information Architecture and relevant technical specification.
+3. For visual tasks, read `DESIGN_SYSTEM.md` first. Supporting design documents must agree with it.
+4. Read the assigned phase prompt and inspect implementation before editing.
+5. Preserve Next.js App Router, JSON/MDX, Zod, routing, query and validation architecture.
+6. Run relevant checks and report exact results; never claim unverified success.
 
-1. ให้ AI อ่าน `00-Master-Instructions.md` และเอกสาร Specification ทั้งหมดก่อนเริ่มงาน
-2. สั่งงานทีละ Phase โดยใช้ Prompt ที่ตรงกับงาน
-3. ให้ AI ตรวจสอบผลลัพธ์และรายงานไฟล์ที่เปลี่ยนแปลงก่อนอนุมัติ Phase ถัดไป
-4. เมื่อเอกสารมีการแก้ไข ให้แก้ไฟล์ Specification ต้นทางก่อน แล้วจึงปรับ Prompt ที่เกี่ยวข้อง
+## Project decisions
+- Art Direction: Neo-Brutalism × Retro Anime × Swiss Technical Editorial.
+- Visual source of truth: `DESIGN_SYSTEM.md`.
+- Content model: JSON for structured data; MDX for long-form content.
+- Typography: Display / Reading / Technical roles; font assets require glyph/performance verification.
+- Gallery: separate future project, not Portfolio v1.
 
-## สถานะการตัดสินใจ
-
-- Information Architecture: ตกลงแล้ว
-- Portfolio Design Direction และ Color Palette: ตกลงแล้ว
-- Gallery Direction: วางแนวทางไว้สำหรับอนาคต ไม่อยู่ใน v1.0
-- Content Schema: จัดทำและตรวจทานแล้ว
-- Technical Schema: กำหนดแนวทางแล้ว
-- Typography: ยังไม่เลือก Font Family อย่างเป็นทางการ
-- Publication Visibility สำหรับ Projects และ JSON Collections: ต้องกำหนดรายละเอียดก่อน Implement ส่วนที่เกี่ยวข้อง
-- UI Mockup: มีแนวทาง Home Page แต่ยังไม่ถือเป็น Design Reference ที่ล็อกครบทุกหน้า
-
-เอกสารนี้เป็นข้อกำหนดโครงการ ไม่ใช่ Source Code และไม่ใช่การยืนยันว่าได้สร้างหรือ Deploy เว็บไซต์แล้ว
+This documentation describes project constraints; it is not a claim that deployment or unverified tasks have completed.

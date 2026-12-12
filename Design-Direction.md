@@ -1,72 +1,17 @@
 # Design Direction
-## KAW. Personal Portfolio — Version 1.0
+## KAW. Personal Portfolio — Neo-Brutalism × Retro Anime × Swiss Technical Editorial
 
-## 1. Brand Identity
+**Status:** Approved · **Visual source of truth:** `DESIGN_SYSTEM.md`
 
-**Brand / Wordmark:** `KAW.`
+KAW. is an original technical journal identity combining:
+- **Neo-Brutalism:** assertive type, visible rules, sharp geometry and selective hard shadows.
+- **Retro Anime:** 1990s title-sequence atmosphere, restrained grain, halftone and limited-color graphic treatments.
+- **Swiss Technical Editorial:** disciplined grids, asymmetry, whitespace, captions, numbering and clear hierarchy.
 
-Brand personality:
-- Technical
-- Professional
-- Structured
-- Minimal
-- Modern
+Personality: engineered, credible, independent, expressive, tactile and quietly cinematic.
 
-Design philosophy:
-- Minimalism
-- Editorial layout
-- Clear information hierarchy
-- Typography-driven composition
-- Subtle animation
+Use varied editorial composition: open sections, typographic focal points, split layouts, image/text pairings and occasional Bento clusters. Bento is optional, never mandatory. Home is an editorial cover; Knowledge is a technical archive; article details prioritize reading; Projects are engineering case files.
 
-## 2. Portfolio Direction — Confirmed
+Use exact semantic tokens in `DESIGN_SYSTEM.md`. The previous charcoal/terracotta palette and generic Dark Tech Editorial direction are superseded. Use Display, Reading and Technical typography roles; verify Thai/Latin font coverage. Avoid generic portfolio/dashboard patterns, repetitive card grids, excessive neon, glow, gradients, glassmorphism, large bright color blocks and copied copyrighted anime artwork.
 
-| Property | Direction |
-|---|---|
-| Theme | Dark |
-| Visual Style | Dark Tech Editorial |
-| Home Hero | Typography-driven |
-| Animation | Subtle |
-| Component Shape | Minimal |
-| Layout | Structured Grid / Editorial |
-| Typography Direction | Modern Sans + Monospace |
-
-Avoid excessive neon, glowing effects, cyberpunk visuals and generic cybersecurity clichés. The site should feel technical and refined rather than decorative.
-
-## 3. Layout Principles
-
-- Use a clear editorial hierarchy.
-- Prefer structured grids and deliberate whitespace.
-- Keep components minimal and consistent.
-- Use typography as a primary visual element.
-- Use accent color sparingly for emphasis and interaction.
-- Prioritize readability for long technical articles.
-- Design responsive layouts for desktop, tablet and mobile.
-
-## 4. Component Shape and Interaction
-
-- Minimal component shape.
-- Restrained borders and surfaces.
-- Subtle hover and focus states.
-- Avoid unnecessary animation.
-- Interaction must communicate state and purpose.
-
-## 5. Gallery Direction — Future Project
-
-Gallery is a separate future website.
-
-| Property | Direction |
-|---|---|
-| Theme | Light |
-| Visual Style | Light Editorial |
-| Layout | Image-first |
-| Component Shape | Minimal |
-| Typography | Editorial / Hybrid |
-
-Personality:
-- Airy
-- Creative
-- Calm
-- Visual-first
-
-Gallery may share the KAW. wordmark and selected brand elements, but must retain an independent visual identity and palette. Gallery direction does not override the Portfolio's dark theme.
+This direction applies to the Portfolio v1 only. It does not define the separate future Photography Gallery. Preserve Next.js, JSON, MDX, Zod, routing and content architecture.
