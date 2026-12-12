@@ -32,7 +32,7 @@ MDX files remain in:
 - `content/knowledge/`
 - `content/projects/`
 
-Only trusted repository-controlled MDX is rendered. Preserve validation and security restrictions in `lib/mdx/`.
+Only trusted repository-controlled MDX is rendered. Preserve path validation in `lib/content/mdx-loader.ts`, frontmatter and tag validation in `lib/content/content-validator.ts`, and the shared rendering components under `components/mdx/`.
 
 ## Search and filters
 
