@@ -10,15 +10,15 @@ A personal portfolio and technical knowledge base focused on network engineering
 
 | Route | Status |
 |---|---|
-| \`/\` | Implemented — Home |
-| \`/knowledge\` | Implemented — Knowledge index |
-| \`/knowledge/[slug]\` | Implemented — Knowledge detail |
-| \`/projects\` | Implemented — Projects index |
-| \`/projects/[slug]\` | Implemented — Project detail |
-| \`/about\` | Planned |
-| \`/expertise\` | Planned |
-| \`/certifications\` | Planned |
-| \`/contact\` | Planned |
+| `/` | Implemented — Home |
+| `/knowledge` | Implemented — Knowledge index |
+| `/knowledge/[slug]` | Implemented — Knowledge detail |
+| `/projects` | Implemented — Projects index |
+| `/projects/[slug]` | Implemented — Project detail |
+| `/about` | Planned |
+| `/expertise` | Planned |
+| `/certifications` | Planned |
+| `/contact` | Planned |
 
 The planned routes must be implemented using the existing content and query architecture. Do not scaffold duplicate systems.
 
@@ -72,14 +72,14 @@ npm run build
 
 | Command | Purpose |
 |---|---|
-| \`npm run dev\` | Start the development server |
-| \`npm run typecheck\` | Run TypeScript without emitting files |
-| \`npm run lint\` | Run ESLint |
-| \`npm run test:run\` | Run Vitest once (non-interactive) |
-| \`npm run test\` | Start Vitest in its default interactive mode |
-| \`npm run content:validate\` | Validate JSON and MDX content collections |
-| \`npm run build\` | Create a production build |
-| \`npm run start\` | Run the production server after a successful build |
+| `npm run dev` | Start the development server |
+| `npm run typecheck` | Run TypeScript without emitting files |
+| `npm run lint` | Run ESLint |
+| `npm run test:run` | Run Vitest once (non-interactive) |
+| `npm run test` | Start Vitest in its default interactive mode |
+| `npm run content:validate` | Validate JSON and MDX content collections |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production server after a successful build |
 
 GitHub Actions runs the same quality gates for pull requests and pushes to main. A successful local command must be based on its actual output; do not infer success from a previous run.
 
