@@ -419,17 +419,18 @@ A failed required check must block production deployment.
 {
   "scripts": {
     "dev": "next dev",
-    "build": "npm run typecheck && npm run lint && npm run test && npm run content:validate && next build",
+    "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "validate-content": "tsx scripts/validate-content.ts"
+    "lint": "eslint",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "typecheck": "tsc --noEmit"
   }
 }
 ```
 
-Adjust commands only to match the installed tooling and current framework conventions.
+This snippet reflects the current package.json scripts. Keep documentation, local commands, and CI commands synchronized whenever scripts change.
 
 ## 17. Implementation Phases
 
@@ -467,8 +468,8 @@ Adjust commands only to match the installed tooling and current framework conven
 
 The application currently implements Home, Knowledge index/detail, and Projects index/detail routes. About, Expertise, Certifications, and Contact are planned routes in Information-Architecture.md and are not yet present in the app route tree.
 
-The current UI imports cached wrappers from \`lib/content/cached-queries.ts\`, which wrap \`lib/content/query-service.ts\`. The repository also contains \`lib/content/content-queries.ts\`, a separate query/validation module with different responsibilities and tests. Inspect all consumers and tests before modifying either module. Do not add a third query API or assume the two modules are interchangeable.
+The current UI imports cached wrappers from `lib/content/cached-queries.ts`, which wrap `lib/content/query-service.ts`. The repository also contains `lib/content/content-queries.ts`, a separate query/validation module with different responsibilities and tests. Inspect all consumers and tests before modifying either module. Do not add a third query API or assume the two modules are interchangeable.
 
-The current package scripts are documented in README.md and REQUIREMENTS.md. GitHub Actions quality checks are defined in \`.github/workflows/quality.yml\` and run typecheck, lint, tests, content validation, and build.
+The current package scripts are documented in README.md and REQUIREMENTS.md. GitHub Actions quality checks are defined in `.github/workflows/quality.yml` and run typecheck, lint, tests, content validation, and build.
 
 Profile and certification JSON public-data visibility remains an owner decision. Do not implement public pages for those collections until that policy is confirmed.
