@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({
           <time dateTime={data.updatedAt}>Updated {formatDate(data.updatedAt)}</time>
           {data.startDate ? (
             <span>
-              Timeline: {formatDateRange(data.startDate, data.endDate ?? null, !data.endDate)}
+              Timeline: {formatDateRange(data.startDate, data.endDate ?? null, data.status === "in-progress")}
             </span>
           ) : null}
         </div>
