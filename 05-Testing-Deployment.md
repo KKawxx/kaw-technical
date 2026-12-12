@@ -1,29 +1,71 @@
-# Phase 5 Prompt — Testing and Deployment
+# Phase 5 Prompt — Quality Assurance and Deployment
 
-Read `00-Master-Instructions.md`, project specifications and `DESIGN_SYSTEM.md`.
+Read 00-Master-Instructions.md, Master-Project-Brief.md, Technical-Schema-Implementation.md, README.md, REQUIREMENTS.md, and deployment configuration before acting.
 
 ## Objective
-Verify the approved application and visual implementation for production. Do not use QA as an opportunity for unrelated redesign or architecture changes.
 
-## Requirements
-1. Inspect existing scripts, routes, tests and deployment configuration.
-2. Run TypeScript, lint, unit/integration tests, content validation and production build.
-3. Verify routes and public content visibility rules.
-4. Review desktop/tablet/mobile compositions.
-5. Review Design System consistency: palette, typography roles, editorial hierarchy, asymmetry, selective borders/shadows and restrained retro graphics.
-6. Check semantic structure, keyboard navigation, visible focus, alt text, reduced motion and WCAG AA contrast.
-7. Check Knowledge reading comfort, code blocks, tables and mobile overflow.
-8. Check SEO metadata, sitemap, robots and canonical URLs where applicable.
-9. Check secrets, private IPs, credentials and confidential company/customer information.
-10. Review environment variables; never commit secrets.
-11. Use current supported GitHub/Vercel practices.
-12. Do not deploy publicly without explicit user approval.
+Verify the completed Portfolio and prepare a safe Preview-to-Production release.
 
-## Architecture guardrails
-Do not alter Next.js routing, MDX/JSON architecture, schemas, loaders, validation or publication behavior during visual QA. Report defects separately rather than silently changing contracts.
+## Quality gates
+
+Run the repository's actual commands:
+1. npm ci
+2. npm run typecheck
+3. npm run lint
+4. npm run test:run
+5. npm run content:validate
+6. npm run build
+
+The GitHub Actions workflow should run the same quality gates on pull requests and pushes to main. Inspect actual run status and logs; never assume it passed.
+
+## Functional verification
+
+- Verify every implemented route and its not-found behavior.
+- Verify Knowledge drafts are absent from public lists, search, routes, metadata, and sitemap.
+- Verify Projects are public only when visibility is published; lifecycle status must not affect visibility.
+- Verify Profile and Certification content against the owner-approved public-data policy.
+- Verify search, filters, related content, and empty states where implemented.
+- Verify navigation, links, and contact details are real and owner-approved.
+
+## Visual and accessibility verification
+
+- Review desktop, tablet, and mobile screenshots.
+- Check responsive overflow, long titles, tags, tables, code, and mixed-language content.
+- Check semantic headings, keyboard navigation, visible focus, image alt text, contrast, reduced motion, and touch target sizes.
+- Check that the typography renders all intended scripts correctly.
+
+## Security and SEO
+
+- Preserve MDX restrictions and server-only boundaries.
+- Check for credentials, secrets, private IP addresses, confidential customer/employer data, and internal diagrams.
+- Check metadata, canonical URLs, sitemap, robots, and draft exclusion.
+- Never commit environment secrets. Document required environment variables without exposing values.
 
 ## Deployment workflow
-Local checks → commit/push → Vercel Preview → owner review → explicit approval → production deployment.
 
-## Completion / stop
-Report exact checks/results, routes, responsive/accessibility review, security findings, deployment status, environment variables and rollback notes. Never claim deployment success without verifying provider result and deployed site.
+~~~text
+Local quality gates
+       |
+       v
+Pull request and GitHub Actions
+       |
+       v
+Vercel Preview
+       |
+       v
+Owner review and approval
+       |
+       v
+Production deployment
+       |
+       v
+Post-deployment route and content verification
+~~~
+
+Do not deploy to a public production domain without explicit owner approval.
+
+## Completion report
+
+Report exact command outputs, workflow run links/status, routes checked, visual/a11y findings, security/privacy review, deployment status, environment requirements, rollback notes, and remaining risks.
+
+Do not claim production deployment is complete unless the provider reports success and the live site has been verified.

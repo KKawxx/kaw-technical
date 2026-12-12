@@ -269,13 +269,11 @@ Public functions must return only eligible public content. Missing slugs should 
 
 ### 9.2 Projects
 
-Project `status` describes lifecycle (`planning`, `in-progress`, `completed`, `archived`) and does not mean publication status.
-
-Before implementing Project public loading, define a separate visibility/publication field or equivalent policy. Do not infer publication from project lifecycle status.
+Project `status` describes lifecycle (`planning`, `in-progress`, `completed`, `archived`) only. The required `visibility` field uses `draft` / `published` and is the sole publication control. The current Project Zod schema and query service already enforce this distinction. Public pages must use the published-project query functions and must not load drafts directly.
 
 ### 9.3 JSON Collections
 
-Before implementing public pages, define whether profile and certification collections are wholly public or need per-item visibility. Do not invent private/public behavior.
+Profile and certification JSON schemas currently have no per-record visibility property. Before implementing public About or Certifications pages, the owner must confirm which fields and records are intended for public display. Do not add visibility fields or infer a privacy policy without approval. Never place credentials, private contact details, or confidential data in repository content.
 
 ### 9.4 Preview
 
@@ -310,7 +308,7 @@ Rules:
 Create `scripts/validate-content.ts` and command:
 
 ```bash
-npm run validate-content
+npm run content:validate
 ```
 
 Validate:
@@ -421,17 +419,18 @@ A failed required check must block production deployment.
 {
   "scripts": {
     "dev": "next dev",
-    "build": "npm run typecheck && npm run lint && npm run test && npm run validate-content && next build",
+    "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "validate-content": "tsx scripts/validate-content.ts"
+    "lint": "eslint",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "typecheck": "tsc --noEmit"
   }
 }
 ```
 
-Adjust commands only to match the installed tooling and current framework conventions.
+This snippet reflects the current package.json scripts. Keep documentation, local commands, and CI commands synchronized whenever scripts change.
 
 ## 17. Implementation Phases
 
@@ -463,3 +462,14 @@ Adjust commands only to match the installed tooling and current framework conven
 - Public loaders do not expose drafts.
 - Search and filtering work on eligible content.
 - Tests, type checks and production build pass.
+
+
+## 20. Current Repository Implementation Snapshot
+
+The application currently implements Home, Knowledge index/detail, and Projects index/detail routes. About, Expertise, Certifications, and Contact are planned routes in Information-Architecture.md and are not yet present in the app route tree.
+
+The current UI imports cached wrappers from `lib/content/cached-queries.ts`, which wrap `lib/content/query-service.ts`. The repository also contains `lib/content/content-queries.ts`, a separate query/validation module with different responsibilities and tests. Inspect all consumers and tests before modifying either module. Do not add a third query API or assume the two modules are interchangeable.
+
+The current package scripts are documented in README.md and REQUIREMENTS.md. GitHub Actions quality checks are defined in `.github/workflows/quality.yml` and run typecheck, lint, tests, content validation, and build.
+
+Profile and certification JSON public-data visibility remains an owner decision. Do not implement public pages for those collections until that policy is confirmed.

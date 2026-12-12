@@ -290,7 +290,8 @@ Fields:
 - objective
 - technologies[]
 - role
-- status: `planning` / `in-progress` / `completed` / `archived`
+- status: `planning` / `in-progress` / `completed` / `archived` (project lifecycle only)
+- visibility: `draft` / `published` (required publication visibility)
 - startDate: date or null, optional
 - endDate: date or null, optional
 - images[]
@@ -309,7 +310,7 @@ Recommended body sections:
 7. Results
 8. Lessons Learned
 
-Important: Project `status` describes project lifecycle, not publication visibility. A separate publication visibility mechanism must be decided before implementing public project loading.
+Important: Project `status` describes project lifecycle only. The required `visibility` field controls publication and must be either `draft` or `published`. Public project queries must return only records with `visibility: published`. Never infer visibility from lifecycle status. This contract is already implemented in the current Project Zod schema and query service.
 
 Do not expose customer, employer, internal infrastructure, credentials, private IPs, sensitive diagrams or production configurations without authorization.
 
@@ -427,9 +428,13 @@ General:
 - Valid URLs
 - Valid Tag IDs
 
-Status:
-- Draft: `publishedAt: null`, no public access.
-- Published: valid `publishedAt`, complete metadata and body, public access permitted.
+Status and visibility:
+- Knowledge draft: `status: draft`, `publishedAt: null`, no public access.
+- Knowledge published: `status: published`, valid `publishedAt`, complete metadata and body.
+- Project draft: `visibility: draft`, no public access.
+- Project published: `visibility: published`, eligible for public access when its metadata and body are valid.
+- Project lifecycle `status` is independent of publication visibility.
+- Profile and certification JSON have no per-record visibility field. Their public-page policy must be explicitly approved before building public pages; do not infer privacy or publication semantics from collection membership.
 
 Relationships:
 - At most one current experience.
