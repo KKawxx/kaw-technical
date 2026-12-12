@@ -1,17 +1,20 @@
 # Design Direction
-## KAW. Personal Portfolio — Neo-Brutalism × Retro Anime × Swiss Technical Editorial
+## KAW. Personal Portfolio — Professional Editorial × Neo-Brutalist Identity
 
 **Status:** Approved · **Visual source of truth:** `DESIGN_SYSTEM.md`
 
-KAW. is an original technical journal identity combining:
-- **Neo-Brutalism:** assertive type, visible rules, sharp geometry and selective hard shadows.
-- **Retro Anime:** 1990s title-sequence atmosphere, restrained grain, halftone and limited-color graphic treatments.
-- **Swiss Technical Editorial:** disciplined grids, asymmetry, whitespace, captions, numbering and clear hierarchy.
+KAW. should first read as a credible, well-organized portfolio for Network Engineering, Network Security and Infrastructure. Its distinction comes from a strong editorial identity—not from making every page experimental.
 
-Personality: engineered, credible, independent, expressive, tactile and quietly cinematic.
+### Visual balance
+- **Foundation — Professional Editorial:** readable typography, clear hierarchy, calm content areas, predictable navigation and credible presentation.
+- **Signature — Neo-Brutalism:** expressive display type, visible rules, sharp geometry and selective hard shadows.
+- **Atmosphere — Retro Japanese Technical Print:** subtle frame language, grain, halftone and limited-color treatments used sparingly.
+- **Discipline — Swiss Technical Editorial:** grid, alignment, numbering, captions, metadata and purposeful asymmetry.
 
-Use varied editorial composition: open sections, typographic focal points, split layouts, image/text pairings and occasional Bento clusters. Bento is optional, never mandatory. Home is an editorial cover; Knowledge is a technical archive; article details prioritize reading; Projects are engineering case files.
+Use expressive moments as punctuation. Home may have a distinctive typographic focal point; Knowledge and Projects should prioritize scanning and comprehension; article pages should prioritize reading. Bento is optional, and not every section needs a card.
 
-Use exact semantic tokens in `DESIGN_SYSTEM.md`. The previous charcoal/terracotta palette and generic Dark Tech Editorial direction are superseded. Use Display, Reading and Technical typography roles; verify Thai/Latin font coverage. Avoid generic portfolio/dashboard patterns, repetitive card grids, excessive neon, glow, gradients, glassmorphism, large bright color blocks and copied copyrighted anime artwork.
+The Gallery is intentionally reserved for a later phase and may be much more artistic and experimental than the professional portfolio pages. Do not let the future Gallery art direction dictate the rest of the site, and do not add routes or content architecture as part of visual refinement.
 
-This direction applies to the Portfolio v1 only. It does not define the separate future Photography Gallery. Preserve Next.js, JSON, MDX, Zod, routing and content architecture.
+Use exact semantic tokens in `DESIGN_SYSTEM.md`. The former charcoal/terracotta palette and generic Dark Tech Editorial direction are superseded. Verify Thai/Latin font coverage. Avoid generic portfolio/dashboard patterns, repetitive card grids, excessive neon, glow, gradients, glassmorphism, large saturated blocks and copyrighted anime artwork.
+
+This direction applies to Portfolio v1 presentation only. Preserve Next.js, JSON, MDX, Zod, routing and content architecture.

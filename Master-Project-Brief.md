@@ -25,10 +25,10 @@
 ## 3. Scope
 **Included:** Home, About, Expertise, Knowledge, Projects, Certifications, Contact, JSON/MDX workflow, validation, search, filtering, SEO, GitHub and Vercel deployment.
 
-**Out of scope:** Photography Gallery, database, admin dashboard, authentication, external CMS, content API, real-time editing, cloud upload and automated content generation.
+**Out of scope for Portfolio v1:** Photography Gallery as an experimental art destination, database, admin dashboard, authentication, external CMS, content API, real-time editing, cloud upload and automated content generation.
 
-## 4. Future Photography Gallery
-Gallery เป็นเว็บไซต์แยกในอนาคต มี repository/deployment/subdomain และ Visual Identity/Palette ของตัวเอง อาจใช้ KAW. brand elements ร่วมกันบางส่วน แต่ไม่อยู่ใน v1.0 และไม่ถูกกำหนดโดย Portfolio Design System
+## 4. Future Gallery
+The Gallery is intentionally deferred to a dedicated design phase. It may use a more expressive, artbook-inspired and experimental visual language than the professional portfolio pages. Do not constrain its future direction to the restrained layouts used by Knowledge or Projects. At the same time, do not add Gallery routes, data models or separate deployment architecture during Portfolio v1 unless explicitly approved.
 
 ## 5. Technology stack
 | Area | Decision |
@@ -46,12 +46,12 @@ Gallery เป็นเว็บไซต์แยกในอนาคต ม�
 | Testing | Vitest |
 | Version control | GitHub |
 | Hosting | Vercel |
-| Database | None in v1.0 |
+| Database | None in v1 |
 
 เลือก package versions ที่ stable และ compatible ณ เวลาพัฒนา
 
 ## 6. Design direction
-Art Direction ที่อนุมัติคือ **Neo-Brutalism × Retro Anime × Swiss Technical Editorial**: original technical journal ที่ใช้ expressive typography, disciplined asymmetric editorial grids, selective hard rules, restrained retro graphic texture และ calm reading areas. `DESIGN_SYSTEM.md` เป็น Visual Source of Truth. ห้ามย้อนกลับไปใช้ generic Dark Tech Editorial หรือ charcoal/terracotta เดิม การออกแบบต้องไม่เปลี่ยน architecture
+Art Direction ที่อนุมัติคือ **Professional Editorial × Neo-Brutalist Identity** โดยมี Retro Japanese Technical Print และ Swiss Technical Editorial เป็นอิทธิพลเสริม เป้าหมายคือทำให้เว็บไซต์ดูน่าเชื่อถือ อ่านง่าย ใช้งานได้จริง และมีเอกลักษณ์โดยไม่กลายเป็น Portfolio Template ทั่วไป `DESIGN_SYSTEM.md` เป็น Visual Source of Truth. Gallery จะได้รับ art direction ที่ทดลองและโดดเด่นกว่าในเฟสแยก
 
 ## 7. Content management
 เนื้อหายังคงอยู่ใน JSON และ MDX ใน repository: Create/Edit → JSON/MDX → Commit/Push → Validation/Build → Deployment. การเพิ่มเนื้อหาปกติไม่ควรต้องแก้ UI หรือ source code

@@ -5,7 +5,7 @@
 Before changing files, read `00-Master-Instructions.md`, `Master-Project-Brief.md`, the relevant technical specification and phase prompt. For every visual/UI task, read `DESIGN_SYSTEM.md`.
 
 ## Visual source of truth
-Approved direction: **Neo-Brutalism × Retro Anime × Swiss Technical Editorial**. `DESIGN_SYSTEM.md` is the single source of truth for palette, typography, layout, components, motion, responsive behavior and accessibility. Update stale supporting documents when they conflict. Do not reintroduce generic Dark Tech Editorial or the former charcoal/terracotta palette.
+Approved direction: **Professional Editorial × Neo-Brutalist Identity**, with restrained Retro Japanese Technical Print and Swiss Technical Editorial influences. Professional credibility, factual accuracy, readability and usability take priority over decoration. `DESIGN_SYSTEM.md` is the single source of truth for palette, typography, layout, components, motion, responsive behavior and accessibility. The future Gallery may be more expressive and experimental in its own phase; do not impose that direction on professional pages.
 
 ## Architecture protection
 Preserve existing Next.js App Router, TypeScript, JSON/MDX content responsibilities, Zod schemas/types/validation, content loaders/query services, MDX rendering/security, routes, slugs and publication behavior. Visual work belongs in presentation components, CSS and semantic tokens. Do not add CMS, database, authentication or admin dashboard.
@@ -28,6 +28,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Next.js upgrade reminders
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+Upgrade reminders emitted by the project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->

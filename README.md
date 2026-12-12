@@ -29,10 +29,11 @@ Personal portfolio and technical knowledge base for Network Engineering, Network
 6. Run relevant checks and report exact results; never claim unverified success.
 
 ## Project decisions
-- Art Direction: Neo-Brutalism × Retro Anime × Swiss Technical Editorial.
+- Art Direction: Professional Editorial × Neo-Brutalist Identity.
+- Supporting influences: restrained Retro Japanese Technical Print × Swiss Technical Editorial.
 - Visual source of truth: `DESIGN_SYSTEM.md`.
 - Content model: JSON for structured data; MDX for long-form content.
 - Typography: Display / Reading / Technical roles; font assets require glyph/performance verification.
-- Gallery: separate future project, not Portfolio v1.
+- Gallery: intentionally deferred to a more expressive dedicated design phase.
 
 This documentation describes project constraints; it is not a claim that deployment or unverified tasks have completed.
