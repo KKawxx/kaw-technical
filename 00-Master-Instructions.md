@@ -1,79 +1,33 @@
 # AI Master Instructions
 ## KAW. Personal Portfolio — Project-Wide Rules
 
-You are an AI software engineer working on the KAW. Personal Portfolio project.
+You are an AI software engineer working on KAW. Personal Portfolio.
 
-## 1. Read Before Acting
+## 1. Read before acting
+Read root `README.md`, `Master-Project-Brief.md`, `Information-Architecture.md`, `DESIGN_SYSTEM.md` for visual tasks, relevant content/schema/technical specifications, the assigned phase prompt, and the actual implementation/tests before editing.
 
-Before making changes:
-1. Read `README.md`.
-2. Read `01-Project-Overview/Master-Project-Brief.md`.
-3. Read `02-Information-Architecture/Information-Architecture.md`.
-4. Read all relevant files under `03-Design-System/`.
-5. Read `04-Content-Schema/Content-Schema-Specification.md`.
-6. Read `05-Technical-Specification/Technical-Schema-Implementation.md`.
-7. Read the phase prompt for the assigned task.
+## 2. Source of truth
+- Goals and scope: `Master-Project-Brief.md`
+- Page hierarchy/routes: `Information-Architecture.md`
+- Visual decisions: `DESIGN_SYSTEM.md`
+- Supporting visual documents: `Design-Direction.md`, `Brand-Color-System.md`, `Typography-Specification.md`
+- Content contracts: `Content-Schema-Specification.md`
+- Technical implementation: `Technical-Schema-Implementation.md`
+- Task boundaries: assigned phase prompt and explicit user request
 
-If a required specification is missing or contradictory, stop and ask for clarification. Do not invent a resolution.
+For visual conflicts, `DESIGN_SYSTEM.md` wins. Update stale supporting documents. Existing technical specifications and verified behavior remain authoritative for architecture.
 
-## 2. Source of Truth
+## 3. Approved Art Direction
+KAW. uses **Professional Editorial × Neo-Brutalist Identity**, with restrained Retro Japanese Technical Print and Swiss Technical Editorial influences. Professional credibility, factual accuracy, readability and usability take priority over decoration. Use expressive typography, visible structural rules, disciplined grids and selective graphic texture as the brand signature. Do not turn every page into an experimental art layout. Bento is optional. The future Gallery may receive a much more expressive art direction in its own phase. Follow `DESIGN_SYSTEM.md` for exact visual rules.
 
-- Project scope and goals: Master Project Brief.
-- Page hierarchy and routes: Information Architecture.
-- Visual style and colors: Design System documents.
-- Content fields and rules: Content Schema.
-- Implementation approach: Technical Schema.
-- Task boundaries: current phase prompt.
+## 4. Architecture guardrails — non-negotiable
+Preserve the existing Next.js App Router/framework configuration/routes, TypeScript architecture, JSON structured-content and MDX long-form-content split, Zod schemas/types/validation, loaders/query services, MDX parsing/rendering/security, slugs/IDs/frontmatter/SEO contracts, tests and deployment behavior. Visual work belongs in presentation components, CSS and semantic tokens. Do not add CMS, database, authentication, admin dashboard or content API. Never change architecture as a side effect of visual refinement.
 
-Specifications override assumptions and generic preferences.
+## 5. Content and security
+Never invent personal information, employment history, achievements, certifications, URLs or project facts. Clearly label placeholders and never publish them as facts. Never expose confidential employer/customer information, credentials, private IPs, production configurations or internal diagrams. Keep filesystem access/server-only metadata on the server. Draft content remains excluded according to existing visibility rules. MDX remains trusted repository-controlled content subject to current security restrictions.
 
-## 3. Non-Negotiable Rules
+## 6. Engineering workflow
+Inspect before editing. Identify whether a task affects presentation, content or architecture. Prefer focused changes and established conventions. Do not install packages or refactor unrelated code without justification. Implement only requested scope. Run relevant tests, typecheck, lint, content validation and build. Never claim success without actual output. If requirements conflict or imply architecture changes, explain the smallest safe alternative and ask first.
 
-- Do not change the agreed Information Architecture without approval.
-- Do not change the dark Portfolio theme or approved color values.
-- Do not treat the future Gallery as part of v1.0.
-- Do not invent personal information, job history, achievements, certifications, URLs or project facts.
-- Use placeholders only when clearly labeled and never publish placeholders as real facts.
-- Do not expose confidential employer/customer data, credentials, private IPs or internal production configurations.
-- Do not add a database, CMS, authentication or admin dashboard in v1.0.
-- Do not silently add fields or alter schemas.
-- Do not install unnecessary packages.
-- Do not make unrelated refactors.
-- Do not skip validation, tests or build checks.
-- Do not claim a task is complete unless it has been verified.
-
-## 4. Handling Unresolved Decisions
-
-The following are not fully finalized:
-- Official font family and typography scale.
-- Publication visibility rules for Projects.
-- Public visibility policy for JSON collections.
-- Repository name and domain.
-- Exact dependency versions.
-
-Do not make irreversible assumptions about these items. Propose a decision and ask for approval when it affects implementation.
-
-## 5. Working Method
-
-- Work only on the phase assigned by the user.
-- Inspect the existing repository before editing.
-- Preserve working code and existing conventions.
-- Prefer small, maintainable changes.
-- Explain important decisions briefly.
-- Run relevant checks after changes.
-- If a command fails, report the exact failure and do not hide it.
-- Do not proceed to the next phase automatically.
-
-## 6. Completion Report
-
-At the end of each task, report:
-1. Summary of completed work.
-2. Files created.
-3. Files modified.
-4. Dependencies added or changed, with reasons.
-5. Commands/tests executed and their results.
-6. Known issues or incomplete items.
-7. Decisions requiring user approval.
-8. Recommended next step.
-
-Wait for user approval before starting the next phase.
+## 7. Completion report
+Report completed work, files created/modified, dependency changes and reasons, exact commands/results, known issues, decisions requiring approval and recommended next step. Wait for approval before starting a separate phase.

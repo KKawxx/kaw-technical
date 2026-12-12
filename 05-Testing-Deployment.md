@@ -1,67 +1,29 @@
 # Phase 5 Prompt — Testing and Deployment
 
-Read and follow the Master Instructions and all project specifications.
+Read `00-Master-Instructions.md`, project specifications and `DESIGN_SYSTEM.md`.
 
 ## Objective
-
-Prepare the approved Portfolio for production and deploy it through GitHub and Vercel.
+Verify the approved application and visual implementation for production. Do not use QA as an opportunity for unrelated redesign or architecture changes.
 
 ## Requirements
+1. Inspect existing scripts, routes, tests and deployment configuration.
+2. Run TypeScript, lint, unit/integration tests, content validation and production build.
+3. Verify routes and public content visibility rules.
+4. Review desktop/tablet/mobile compositions.
+5. Review Design System consistency: palette, typography roles, editorial hierarchy, asymmetry, selective borders/shadows and restrained retro graphics.
+6. Check semantic structure, keyboard navigation, visible focus, alt text, reduced motion and WCAG AA contrast.
+7. Check Knowledge reading comfort, code blocks, tables and mobile overflow.
+8. Check SEO metadata, sitemap, robots and canonical URLs where applicable.
+9. Check secrets, private IPs, credentials and confidential company/customer information.
+10. Review environment variables; never commit secrets.
+11. Use current supported GitHub/Vercel practices.
+12. Do not deploy publicly without explicit user approval.
 
-1. Inspect the project and identify existing test/build scripts.
-2. Run TypeScript checks.
-3. Run lint.
-4. Run unit and integration tests.
-5. Run content validation.
-6. Run a production build.
-7. Verify all agreed routes.
-8. Verify Knowledge draft content is excluded from public routes, lists, search and sitemap.
-9. Verify Project and JSON collection visibility against the owner-approved policy.
-10. Check responsive layouts on desktop, tablet and mobile.
-11. Check accessibility basics:
-    - semantic structure
-    - keyboard navigation
-    - visible focus
-    - image alternative text
-    - color contrast
-12. Check SEO metadata, sitemap, robots behavior and canonical URLs where applicable.
-13. Check that no secrets, private IPs, credentials or confidential company/customer details are present.
-14. Review environment variables. Never commit secrets.
-15. Prepare GitHub/Vercel configuration using current supported deployment practices.
-16. Do not deploy to a public production domain without explicit user approval.
+## Architecture guardrails
+Do not alter Next.js routing, MDX/JSON architecture, schemas, loaders, validation or publication behavior during visual QA. Report defects separately rather than silently changing contracts.
 
-## Deployment Workflow
+## Deployment workflow
+Local checks → commit/push → Vercel Preview → owner review → explicit approval → production deployment.
 
-```text
-Local checks
-    |
-    v
-Commit and push to GitHub
-    |
-    v
-Vercel Preview
-    |
-    v
-Review preview
-    |
-    v
-Owner approval
-    |
-    v
-Production deployment
-```
-
-## Completion Report
-
-Report:
-- checks executed and exact results
-- routes tested
-- known issues
-- security/privacy review
-- deployment target and status
-- any required environment variables
-- rollback/redeployment notes
-
-## Stop Condition
-
-Do not claim production deployment is complete unless Vercel reports success and the deployed site has been verified.
+## Completion / stop
+Report exact checks/results, routes, responsive/accessibility review, security findings, deployment status, environment variables and rollback notes. Never claim deployment success without verifying provider result and deployed site.

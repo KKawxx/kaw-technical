@@ -1,48 +1,22 @@
 # Phase 2 Prompt — Schema Foundation
 
-Read and follow the Master Instructions and:
-- `04-Content-Schema/Content-Schema-Specification.md`
-- `05-Technical-Specification/Technical-Schema-Implementation.md`
+Read `00-Master-Instructions.md`, `Content-Schema-Specification.md` and `Technical-Schema-Implementation.md`.
 
 ## Objective
-
-Implement the Zod schemas and inferred TypeScript types. Do not build the UI or full content engine in this phase.
+Implement or verify Zod schemas and inferred TypeScript types. Do not build UI or the full Content Engine.
 
 ## Requirements
+1. Inspect project, schemas and tests first.
+2. Install Zod only if absent and required.
+3. Implement shared, profile, experience, education, career-interest, Knowledge, Project and certification-related schemas as specified.
+4. Preserve the Knowledge discriminated union and Draft/Published validation distinction.
+5. Validate real `YYYY-MM-DD` dates; store date-only strings and format separately.
+6. Infer types with `z.infer`; do not duplicate types manually.
+7. Add valid/invalid schema tests; use clearly labeled fixtures only.
+8. Do not change visual design, routes or UI in this phase.
 
-1. Inspect the existing project and preserve its conventions.
-2. Install Zod only if it is not already installed.
-3. Implement shared schemas in `lib/schemas/common.schema.ts`.
-4. Implement:
-   - Profile schemas
-   - Experience schema and current-role relationship validation
-   - Education schema
-   - Career interests schema
-   - Knowledge common schema
-   - Four Knowledge type-specific schemas using a discriminated union
-   - Project schema
-   - Certification, Training, Course and Achievement schemas
-5. Implement real date validation for `YYYY-MM-DD` calendar dates.
-6. Keep date storage as ISO date-only strings. Display formatting is handled separately.
-7. Implement separate Draft and Published validation paths for Knowledge:
-   - Draft requires minimum identifying fields and validates any supplied values.
-   - Published requires all fields and a non-empty MDX body; body validation may be handled by the content layer.
-8. Infer TypeScript types from Zod with `z.infer`. Do not duplicate types manually.
-9. Add schema unit tests for valid and invalid examples.
-10. Do not invent user content. Use clearly labeled fixtures for tests only.
+## Architecture guardrails
+Schema fields, enums, relationships and publication rules are data contracts. Do not change them to simplify UI or satisfy visual styling. Do not infer Project publication from lifecycle status or expose JSON collections without the approved visibility policy.
 
-## Important Unresolved Items
-
-Do not implement final publication visibility for Projects or JSON collections until the owner confirms the policy. The Project lifecycle status is not a publication status.
-
-## Verification
-
-Run TypeScript, lint and schema tests. Report coverage by schema group and list any specification ambiguity.
-
-## Deliverable
-
-Zod schemas, inferred types, test fixtures and passing schema tests.
-
-## Stop Condition
-
-Wait for approval before implementing the Content Engine.
+## Verification / stop
+Run schema tests, TypeScript and lint. Report coverage and ambiguities. Wait for approval before Content Engine.

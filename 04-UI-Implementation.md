@@ -1,61 +1,41 @@
 # Phase 4 Prompt — UI Implementation
 
-Read and follow the Master Instructions and all Information Architecture and Design System documents.
+Read `00-Master-Instructions.md`, `Information-Architecture.md`, `DESIGN_SYSTEM.md`, supporting design documents and relevant source/components.
 
 ## Objective
-
-Implement the Portfolio interface using the approved structure and content APIs.
+Implement KAW. as a credible professional portfolio with a distinctive editorial identity: **Professional Editorial × Neo-Brutalist Identity**, supported by restrained Retro Japanese Technical Print and Swiss Technical Editorial influences. Preserve the existing application and content architecture.
 
 ## Prerequisites
+Understand the Content Engine, routes and publication rules; inspect existing tokens/fonts/components/responsive behavior; review supplied references as inspiration, not instructions to copy. If a prerequisite is unresolved, explain it and avoid irreversible architecture changes.
 
-Before implementation:
-- Content Engine is approved.
-- Publication visibility rules are resolved.
-- Typography family and scale are approved, or the user has explicitly authorized a provisional option.
-- Any supplied mockups/reference images have been reviewed.
+## Visual requirements
+1. `DESIGN_SYSTEM.md` is the single visual source of truth.
+2. Professional credibility, readability, accessibility and usability take priority over decorative experimentation.
+3. Use Carbon Black `#111315`, Deep Graphite `#20252B`, Warm Paper `#D8D3C8`, Signal Red `#A83238`, Industrial Blue `#41677E`, Muted Mustard `#B18A3B` and rare Dusty Magenta `#96566B` through semantic tokens.
+4. Use Display / Reading / Technical typography roles. Verify Thai and Latin glyph coverage.
+5. Build clear editorial hierarchy with deliberate spacing, grid alignment and selective asymmetry.
+6. Use Neo-Brutalist rules, sharp geometry and selective hard shadows; do not border/shadow every component.
+7. Use grain, halftone, duotone and geometric cutouts only when they reinforce content or hierarchy.
+8. Bento is optional. Do not turn every section into a card or repeat generic equal-card grids.
+9. Avoid generic portfolio/dashboard patterns, cybersecurity clichés, excessive neon, glow, gradients, glassmorphism and large bright color blocks.
+10. Keep article pages reading-first; code, tables, prose and callouts remain clear.
+11. Motion is restrained and respects reduced motion.
+12. Maintain WCAG AA contrast, semantic HTML, logical headings, keyboard access, visible focus and mobile touch targets.
+13. Treat desktop, tablet and mobile as intentional compositions.
 
-If a prerequisite is missing, identify it and ask before making irreversible design decisions.
+## Page direction
+- Home: professional editorial cover. Establish identity and role quickly with one memorable typographic/compositional focal point; follow with clear profile and selected work.
+- About / Expertise: credible, direct and evidence-backed.
+- Knowledge index: technical archive optimized for scanning and filtering.
+- Knowledge detail: calm reading measure, strong hierarchy and legible code/tables.
+- Projects index: engineering case files with scannable scope, role, stack and status.
+- Project detail: technical clarity; only show sections supported by source content.
+- Certifications / Courses: structured and easy to verify.
+- Shared navigation/footer: restrained, consistent and predictable.
+- Future Gallery: reserved for its own art-direction phase. It may be substantially more expressive; do not apply its future experimental style to the professional pages or introduce routes/content architecture in this phase.
 
-## Requirements
+## Architecture — do not change
+Preserve Next.js App Router, routes, TypeScript architecture, JSON/MDX responsibilities, Zod schemas/types/validation, publication rules, loaders/query services, MDX rendering/security and SEO contracts. Use existing content APIs; do not import content files directly into UI. Do not add CMS/database/auth/admin/content APIs. Implement visuals in presentation components, CSS and tokens. Ask before any architecture change.
 
-1. Implement the agreed navigation:
-   - Home
-   - About
-   - Expertise
-   - Knowledge
-   - Projects
-   - Certifications
-   - Contact
-2. Preserve the dark Portfolio theme.
-3. Use the exact approved color tokens from `Brand-Color-System.md`.
-4. Use a Dark Tech Editorial visual language, structured grid/editorial layout, minimal component shapes and subtle animation.
-5. Avoid excessive neon, glow effects and generic cybersecurity clichés.
-6. Build reusable layout, navigation and UI components.
-7. Implement pages in small reviewable steps, starting with Home.
-8. Use Content Loader APIs rather than importing content files directly into UI components.
-9. Render only content eligible for public display.
-10. Implement Knowledge index, article detail, content-type filtering, tags and search.
-11. Implement Projects index and detail pages according to the approved visibility rules.
-12. Implement About, Expertise, Certifications and Contact.
-13. Use the date display format `DD/MM/YYYY`.
-14. Ensure responsive behavior for desktop, tablet and mobile.
-15. Include accessible semantic HTML, keyboard focus states and appropriate contrast.
-16. Do not invent personal facts, credentials, project details or contact URLs.
-17. Use clearly marked placeholders only where needed for layout review.
-
-## Workflow
-
-Implement one page or coherent component group at a time. After each meaningful milestone:
-- summarize the implementation,
-- list changed files,
-- provide screenshots or a local preview when available,
-- identify deviations or decisions needed,
-- wait for approval before expanding scope.
-
-## Deliverable
-
-A responsive Portfolio UI matching the approved IA and Design System, connected to the Content Engine.
-
-## Stop Condition
-
-Do not proceed to final deployment until the user approves the UI and content population.
+## Workflow / stop
+Inspect first. Implement coherent page/component groups. Report changed files, decisions and preview/screenshot if available. Do not claim visual verification without inspecting rendered pages. Run relevant checks and wait for approval before deployment.
