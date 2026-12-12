@@ -3,39 +3,22 @@ import Link from "next/link";
 
 import { ContentCard } from "@/components/content/content-card";
 import {
+  getCachedCareerInterests,
   getCachedKnowledge,
+  getCachedPersonalProfile,
   getCachedProjects,
 } from "@/lib/content/cached-queries";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: "KAW. — Network & Infrastructure",
   description:
-    "Network engineering, security, and infrastructure portfolio.",
+    "Personal portfolio and technical knowledge base focused on network engineering, network security, and infrastructure.",
 };
 
-const technicalFocus = [
-  {
-    number: "01",
-    title: "Network Engineering",
-    description:
-      "Network infrastructure, switching, routing, and enterprise connectivity.",
-  },
-  {
-    number: "02",
-    title: "Network Security",
-    description:
-      "Firewall technologies, security policies, and network troubleshooting.",
-  },
-  {
-    number: "03",
-    title: "Infrastructure",
-    description:
-      "Infrastructure platforms, systems integration, and practical lab environments.",
-  },
-];
-
 export default async function HomePage() {
-  const [allProjects, allKnowledge] = await Promise.all([
+  const [profile, interests, allProjects, allKnowledge] = await Promise.all([
+    getCachedPersonalProfile(),
+    getCachedCareerInterests(),
     getCachedProjects(),
     getCachedKnowledge(),
   ]);
@@ -49,76 +32,109 @@ export default async function HomePage() {
     .slice(0, 2);
 
   return (
-    <main>
-      <section className="container hero">
-        <div className="hero-content">
-          <p className="eyebrow">NETWORK ENGINEERING / PORTFOLIO</p>
-
-          <h1>
-            Building reliable
-            <br />
-            <span>network infrastructure.</span>
-          </h1>
-
-          <p className="hero-description">
-            Exploring network engineering, security, and infrastructure
-            through practical work, technical documentation, and continuous
-            learning.
-          </p>
-
+    <main className="kaw-home">
+      <section className="container kaw-home-hero">
+        <div className="kaw-hero-copy">
+          <p className="eyebrow">KAW. / PERSONAL PORTFOLIO / NETWORK SYSTEMS</p>
+          <p className="kaw-hero-kicker">{profile.name}</p>
+          <h1>{profile.displayName}<span className="kaw-title-period">.</span></h1>
+          <p className="kaw-hero-role">{profile.headline}</p>
+          <p className="kaw-hero-intro">{profile.introduction}</p>
           <div className="hero-actions">
-            <Link className="button-primary" href="/projects">Explore projects</Link>
-            <Link className="button-secondary" href="/knowledge">Technical notes</Link>
+            <Link className="button-primary" href="/projects">
+              Explore selected work <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="button-secondary" href="/knowledge">
+              Read technical notes
+            </Link>
+          </div>
+          <div className="kaw-hero-location">
+            {profile.location ? <span>{profile.location}</span> : null}
+            <span>Independent technical portfolio</span>
           </div>
         </div>
 
-        <aside className="hero-aside">
-          <p className="eyebrow">AREAS OF INTEREST</p>
-          <div className="hero-index">
-            <span>01 / NETWORK</span>
-            <span>02 / SECURITY</span>
-            <span>03 / INFRASTRUCTURE</span>
+        <aside className="kaw-hero-panel" aria-label="Current technical focus">
+          <div className="kaw-panel-topline">
+            <span>FIELD INDEX</span>
+            <span>01—04</span>
+          </div>
+          <p className="kaw-panel-heading">Current focus</p>
+          <ol>
+            {interests.currentFocus.slice(0, 5).map((item, index) => (
+              <li key={item}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{item}</strong>
+              </li>
+            ))}
+          </ol>
+          <div className="kaw-panel-foot">
+            <span>NETWORK / SECURITY / INFRASTRUCTURE</span>
+            <span className="kaw-panel-mark">K.</span>
           </div>
         </aside>
       </section>
 
-      <section className="container focus-section">
+      <div className="container kaw-home-index" aria-label="Portfolio sections">
+        <div>
+          <span className="kaw-index-label">01 / DIRECTION</span>
+          <strong>Engineering practice</strong>
+          <span>Learning, testing, documenting</span>
+        </div>
+        <div>
+          <span className="kaw-index-label">02 / KNOWLEDGE</span>
+          <strong>{allKnowledge.length.toString().padStart(2, "0")} published</strong>
+          <span>Technical notes and field records</span>
+        </div>
+        <div>
+          <span className="kaw-index-label">03 / PROJECTS</span>
+          <strong>{allProjects.length.toString().padStart(2, "0")} published</strong>
+          <span>Builds and engineering case files</span>
+        </div>
+      </div>
+
+      <section className="container editorial-section kaw-home-focus">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">01 / TECHNICAL FOCUS</p>
-            <h2>Areas of focus</h2>
+            <p className="eyebrow">01 / ENGINEERING INTERESTS</p>
+            <h2>Where curiosity leads</h2>
           </div>
           <p>
-            Core technologies and disciplines shaping my engineering journey.
+            The domains and technologies that shape the work documented here.
           </p>
         </div>
-
-        <div className="focus-grid">
-          {technicalFocus.map((item) => (
-            <article className="focus-card" key={item.number}>
-              <span className="focus-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
+        <div className="kaw-interest-layout">
+          <p className="kaw-interest-statement">
+            Understand the system. Test the behavior. Record what works.
+          </p>
+          <div className="kaw-interest-list">
+            {interests.interests.map((item, index) => (
+              <div key={item}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{item}</strong>
+              </div>
+            ))}
+            <Link href="/expertise" className="text-link">
+              Explore areas of focus ↗
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="container focus-section">
+      <section className="container editorial-section">
         <div className="section-heading">
           <div>
             <p className="eyebrow">02 / SELECTED WORK</p>
-            <h2>Featured projects</h2>
+            <h2>Projects</h2>
           </div>
-          <Link className="card-link" href="/projects">View all projects</Link>
+          <Link className="text-link" href="/projects">View all projects ↗</Link>
         </div>
-
         {featuredProjects.length > 0 ? (
           <div className="content-grid">
             {featuredProjects.map((item) => (
               <ContentCard
                 key={item.frontmatter.id}
-                href={`/projects/${item.frontmatter.slug}`}
+                href={"/projects/" + item.frontmatter.slug}
                 eyebrow={item.frontmatter.category}
                 title={item.frontmatter.title}
                 description={item.frontmatter.summary}
@@ -129,29 +145,26 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="empty-panel">
-            <h3>Projects are in progress</h3>
-            <p>
-              Published and featured projects will appear here.
-            </p>
+            <h3>Project case files are being prepared.</h3>
+            <p>Published and featured projects will appear here.</p>
           </div>
         )}
       </section>
 
-      <section className="container focus-section">
+      <section className="container editorial-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">03 / KNOWLEDGE BASE</p>
-            <h2>Knowledge &amp; notes</h2>
+            <p className="eyebrow">03 / TECHNICAL ARCHIVE</p>
+            <h2>Knowledge & notes</h2>
           </div>
-          <Link className="card-link" href="/knowledge">Explore knowledge</Link>
+          <Link className="text-link" href="/knowledge">Explore the archive ↗</Link>
         </div>
-
         {featuredKnowledge.length > 0 ? (
           <div className="content-grid">
             {featuredKnowledge.map((item) => (
               <ContentCard
                 key={item.frontmatter.id}
-                href={`/knowledge/${item.frontmatter.slug}`}
+                href={"/knowledge/" + item.frontmatter.slug}
                 eyebrow={item.frontmatter.type}
                 title={item.frontmatter.title}
                 description={item.frontmatter.summary}
@@ -162,26 +175,21 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="empty-panel">
-            <h3>Knowledge base is growing</h3>
-            <p>
-              Published technical notes, labs, and guides will appear here.
-            </p>
+            <h3>The technical archive is taking shape.</h3>
+            <p>Published notes, labs, troubleshooting records, and guides will appear here.</p>
           </div>
         )}
       </section>
 
-      <section className="container closing-section">
-        <p className="eyebrow">LET&apos;S CONNECT</p>
-        <h2>Interested in working together?</h2>
-        <p>
-          Open to conversations about network engineering,
-          security, and infrastructure.
-        </p>
-        <div className="hero-actions">
-          <a className="button-primary" href="mailto:hello@kaw.dev">
-            Get in touch
-          </a>
+      <section className="container kaw-home-contact">
+        <div>
+          <p className="eyebrow">04 / NEXT CONNECTION</p>
+          <h2>Let’s talk engineering.</h2>
+          <p>For conversations about networking, security, infrastructure, or opportunities.</p>
         </div>
+        <Link className="button-primary" href="/contact">
+          Contact <span aria-hidden="true">↗</span>
+        </Link>
       </section>
     </main>
   );

@@ -273,7 +273,7 @@ Project `status` describes lifecycle (`planning`, `in-progress`, `completed`, `a
 
 ### 9.3 JSON Collections
 
-Profile and certification JSON schemas currently have no per-record visibility property. Before implementing public About or Certifications pages, the owner must confirm which fields and records are intended for public display. Do not add visibility fields or infer a privacy policy without approval. Never place credentials, private contact details, or confidential data in repository content.
+Profile and certification JSON schemas do not define per-record visibility. The owner-approved policy is that records intentionally entered into these collections are public portfolio data. Do not add private contact details, credentials that should remain private, or confidential information. Optional contact values are rendered only when populated.
 
 ### 9.4 Preview
 
@@ -466,10 +466,10 @@ This snippet reflects the current package.json scripts. Keep documentation, loca
 
 ## 20. Current Repository Implementation Snapshot
 
-The application currently implements Home, Knowledge index/detail, and Projects index/detail routes. About, Expertise, Certifications, and Contact are planned routes in Information-Architecture.md and are not yet present in the app route tree.
+The application implements all agreed v1.0 routes: Home, About, Expertise, Knowledge index/detail, Projects index/detail, Certifications, and Contact. Page data is sourced through the existing cached wrappers over query-service.ts. Knowledge and Projects retain their separate publication rules.
 
 The current UI imports cached wrappers from `lib/content/cached-queries.ts`, which wrap `lib/content/query-service.ts`. The repository also contains `lib/content/content-queries.ts`, a separate query/validation module with different responsibilities and tests. Inspect all consumers and tests before modifying either module. Do not add a third query API or assume the two modules are interchangeable.
 
 The current package scripts are documented in README.md and REQUIREMENTS.md. GitHub Actions quality checks are defined in `.github/workflows/quality.yml` and run typecheck, lint, tests, content validation, and build.
 
-Profile and certification JSON public-data visibility remains an owner decision. Do not implement public pages for those collections until that policy is confirmed.
+Profile and certification JSON are approved public portfolio data when intentionally populated. Keep private and confidential information out; optional contact fields remain hidden when empty.

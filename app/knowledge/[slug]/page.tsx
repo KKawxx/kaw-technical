@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getCachedKnowledgeBySlug } from "@/lib/content/cached-queries";
-import { getCachedRelatedKnowledge } from "@/lib/content/cached-queries";
-import { MdxContent } from "@/components/mdx/mdx-content";
 import { ContentCard } from "@/components/content/content-card";
+import { MdxContent } from "@/components/mdx/mdx-content";
+import {
+  getCachedKnowledgeBySlug,
+  getCachedRelatedKnowledge,
+} from "@/lib/content/cached-queries";
+import { formatDate } from "@/lib/utils/date";
 
 interface KnowledgeDetailProps {
   params: Promise<{ slug: string }>;
@@ -17,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = await getCachedKnowledgeBySlug(slug);
 
-  if (!item) return { title: "Article not found" };
+  if (!item) return { title: "Article not found", robots: { index: false, follow: false } };
 
   const data = item.frontmatter;
 
@@ -52,27 +55,30 @@ export default async function KnowledgeDetailPage({
 
   return (
     <main className="container detail-main">
-      <nav className="breadcrumbs">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
-        <span>/</span>
+        <span aria-hidden="true">/</span>
         <Link href="/knowledge">Knowledge</Link>
-        <span>/</span>
-        <span>{data.title}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{data.title}</span>
       </nav>
 
       <header className="detail-header">
-        <p className="eyebrow">{data.type}</p>
+        <p className="eyebrow">{data.type.replaceAll("-", " ")}</p>
         <h1>{data.title}</h1>
         <p className="detail-summary">{data.summary}</p>
 
         <div className="detail-meta">
           <span>{data.difficulty}</span>
-          <time>{data.publishedAt}</time>
+          {data.publishedAt ? (
+            <time dateTime={data.publishedAt}>Published {formatDate(data.publishedAt)}</time>
+          ) : null}
+          <time dateTime={data.updatedAt}>Updated {formatDate(data.updatedAt)}</time>
         </div>
 
         <div className="tag-list">
           {data.tags.map((tag) => (
-            <span className="tag" key={tag}>{tag}</span>
+            <span className="tag" key={tag}>{tag.replaceAll("-", " ")}</span>
           ))}
         </div>
       </header>
@@ -96,7 +102,7 @@ export default async function KnowledgeDetailPage({
             {related.map((entry) => (
               <ContentCard
                 key={entry.frontmatter.id}
-                href={`/knowledge/${entry.frontmatter.slug}`}
+                href={"/knowledge/" + entry.frontmatter.slug}
                 eyebrow={entry.frontmatter.type}
                 title={entry.frontmatter.title}
                 description={entry.frontmatter.summary}

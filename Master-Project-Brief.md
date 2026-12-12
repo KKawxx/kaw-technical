@@ -4,7 +4,7 @@
 **Project:** KAW. Personal Portfolio  
 **Project type:** Professional portfolio + technical knowledge base  
 **Primary domain:** Network Engineering / Network Security / Infrastructure  
-**Status:** Application foundation and core content pages implemented; visual system and remaining routes in progress.
+**Status:** All v1.0 routes and content-driven page compositions are implemented. Automated quality checks and owner review of the Vercel Preview remain part of release readiness.
 
 ## 1. Project overview
 
@@ -140,7 +140,7 @@ Ordinary content updates should not require UI changes unless the content contra
 
 - Knowledge uses its existing status field: draft or published. Drafts must remain absent from public lists, detail routes, search, sitemap, and metadata.
 - Projects use the required visibility field: draft or published. The separate status field describes project lifecycle only (planning, in-progress, completed, archived).
-- Profile and certification JSON schemas currently do not define per-record visibility. Before adding public About or Certifications pages, the owner must confirm which fields and records are intended for public display. Do not invent a visibility policy or store private information in public content files.
+- Profile and certification JSON collections are public portfolio data: only records intentionally entered in these files are displayed. Keep private details out. Optional contact fields are shown only when explicitly populated; empty values are not replaced with invented placeholders.
 - Never publish confidential employer/customer information, private infrastructure details, credentials, private IP addresses, or unapproved diagrams.
 
 ## 8. Development principles
@@ -160,20 +160,19 @@ Ordinary content updates should not require UI changes unless the content contra
 
 ## 9. Current implementation snapshot
 
-Implemented routes at this documentation update:
+Implemented v1.0 routes:
 
 - / — Home
-- /knowledge — Knowledge index
-- /knowledge/[slug] — Knowledge detail
-- /projects — Projects index
-- /projects/[slug] — Project detail
+- /about — Profile, education, experience, career direction
+- /expertise — Technical interests and current focus
+- /knowledge — Published Knowledge index, text search and filters
+- /knowledge/[slug] — Published Knowledge detail
+- /projects — Published Projects index, text search and category filter
+- /projects/[slug] — Published Project detail
+- /certifications — Certifications, Training, Courses and Achievements
+- /contact — Configured email, social and résumé links
 
-Planned routes:
-
-- /about
-- /expertise
-- /certifications
-- /contact
+The page routes consume the existing cached wrappers over query-service.ts. No parallel content API or Gallery route was introduced.
 
 The application has Zod schemas, JSON/MDX loaders, validation utilities, query services, cached query wrappers, MDX rendering/security controls, Vitest tests, and a content validation CLI. The UI currently imports cached wrappers around query-service.ts. content-queries.ts is a separate module with a different set of consumers/tests; do not merge these modules without a dedicated architecture review.
 
@@ -187,14 +186,14 @@ The application has Zod schemas, JSON/MDX loaders, validation utilities, query s
 | Typography roles and scale | Defined; exact font family remains pending visual verification |
 | Project publication visibility | Resolved and implemented through visibility |
 | Knowledge publication visibility | Resolved and implemented through status |
-| Profile/certification public-data policy | Pending owner confirmation before public pages are built |
+| Profile/certification public-data policy | Resolved: explicitly populated records are public; private data must not be committed |
 | Domain / canonical production URL | Pending |
 | Full page-specific visual references | Not required to start foundational UI work; page composition still needs review |
 | Production deployment | Requires explicit owner approval |
 
 ## 11. Definition of done — v1.0
 
-- All agreed public routes exist and have complete, factual content.
+- All agreed public routes exist and render only the factual content present in the repository; empty collections display intentional empty states.
 - Design System is consistently applied without making every page a card dashboard.
 - Profile, education, and experience data render according to approved visibility rules.
 - Knowledge supports all four content types and enforces draft exclusion.
@@ -206,5 +205,5 @@ The application has Zod schemas, JSON/MDX loaders, validation utilities, query s
 - Semantic HTML, keyboard interaction, focus visibility, reduced motion, and color contrast are reviewed.
 - SEO metadata, robots, sitemap, and canonical URLs are correct.
 - Typecheck, lint, tests, content validation, and production build pass.
-- Preview deployment has been reviewed.
+- Vercel Preview deployment has been reviewed at desktop, tablet and mobile sizes before release.
 - Production deployment is verified and explicitly approved.

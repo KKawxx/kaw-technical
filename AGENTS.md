@@ -34,7 +34,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during next de
 - Do not create a parallel content/query system.
 - The app currently uses cached-queries.ts over query-service.ts. content-queries.ts is another existing module with different responsibilities and tests; inspect consumers before changes.
 - Knowledge publication uses status. Project publication uses visibility. Never conflate either with project lifecycle status.
-- Do not publicly render Profile or Certification JSON collections until their public-data policy is owner-approved.
+- Profile and Certification JSON collections are approved public portfolio data when intentionally populated. Only enter records and fields meant for public viewing; keep private contact details and confidential information out. Optional contact fields render only when explicitly populated.
 - The Photography Gallery is separate and must not be added to this project.
 
 ## Content safety

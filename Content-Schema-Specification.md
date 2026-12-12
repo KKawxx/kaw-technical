@@ -434,7 +434,7 @@ Status and visibility:
 - Project draft: `visibility: draft`, no public access.
 - Project published: `visibility: published`, eligible for public access when its metadata and body are valid.
 - Project lifecycle `status` is independent of publication visibility.
-- Profile and certification JSON have no per-record visibility field. Their public-page policy must be explicitly approved before building public pages; do not infer privacy or publication semantics from collection membership.
+- Profile and certification JSON have no per-record visibility field. The owner-approved policy is that records intentionally entered into these collections are public portfolio data. Keep private fields and confidential information out; empty optional contact values remain hidden.
 
 Relationships:
 - At most one current experience.

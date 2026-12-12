@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { formatDate } from "@/lib/utils/date";
+
 interface ContentCardProps {
   href: string;
   eyebrow: string;
@@ -20,8 +22,8 @@ export function ContentCard({
   return (
     <article className="content-card">
       <div className="card-meta">
-        <span>{eyebrow}</span>
-        {date ? <time>{date}</time> : null}
+        <span>{eyebrow.replaceAll("-", " ")}</span>
+        {date ? <time dateTime={date}>{formatDate(date)}</time> : null}
       </div>
 
       <h2>
@@ -31,9 +33,9 @@ export function ContentCard({
       <p>{description}</p>
 
       {tags.length > 0 ? (
-        <div className="tag-list">
+        <div className="tag-list" aria-label="Topics">
           {tags.slice(0, 5).map((tag) => (
-            <span className="tag" key={tag}>{tag}</span>
+            <span className="tag" key={tag}>{tag.replaceAll("-", " ")}</span>
           ))}
         </div>
       ) : null}

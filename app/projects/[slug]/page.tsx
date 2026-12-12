@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getCachedProjectBySlug } from "@/lib/content/cached-queries";
 import { MdxContent } from "@/components/mdx/mdx-content";
+import { getCachedProjectBySlug } from "@/lib/content/cached-queries";
+import { formatDate, formatDateRange } from "@/lib/utils/date";
 
 interface ProjectDetailProps {
   params: Promise<{ slug: string }>;
@@ -15,7 +16,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = await getCachedProjectBySlug(slug);
 
-  if (!item) return { title: "Project not found" };
+  if (!item) {
+    return {
+      title: "Project not found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   const data = item.frontmatter;
 
@@ -46,29 +52,32 @@ export default async function ProjectDetailPage({
 
   return (
     <main className="container detail-main">
-      <nav className="breadcrumbs">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
-        <span>/</span>
+        <span aria-hidden="true">/</span>
         <Link href="/projects">Projects</Link>
-        <span>/</span>
-        <span>{data.title}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{data.title}</span>
       </nav>
 
       <header className="detail-header">
-        <p className="eyebrow">{data.category} / {data.status}</p>
+        <p className="eyebrow">{data.category} / {data.status.replaceAll("-", " ")}</p>
         <h1>{data.title}</h1>
         <p className="detail-summary">{data.summary}</p>
 
         <div className="detail-meta">
           <span>Role: {data.role}</span>
-          <time>Updated {data.updatedAt}</time>
+          <time dateTime={data.updatedAt}>Updated {formatDate(data.updatedAt)}</time>
+          {data.startDate ? (
+            <span>
+              Timeline: {formatDateRange(data.startDate, data.endDate ?? null, !data.endDate)}
+            </span>
+          ) : null}
         </div>
 
         <div className="tag-list">
           {data.technologies.map((technology) => (
-            <span className="tag" key={technology}>
-              {technology}
-            </span>
+            <span className="tag" key={technology}>{technology}</span>
           ))}
         </div>
       </header>
@@ -79,8 +88,8 @@ export default async function ProjectDetailPage({
           <p>{data.objective}</p>
         </div>
         <div>
-          <p className="eyebrow">PROJECT STATUS</p>
-          <p>{data.status}</p>
+          <p className="eyebrow">PROJECT LIFECYCLE</p>
+          <p>{data.status.replaceAll("-", " ")}</p>
         </div>
       </section>
 
