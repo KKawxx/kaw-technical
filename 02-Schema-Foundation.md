@@ -1,22 +1,33 @@
 # Phase 2 Prompt — Schema Foundation
 
-Read `00-Master-Instructions.md`, `Content-Schema-Specification.md` and `Technical-Schema-Implementation.md`.
+Read 00-Master-Instructions.md, Content-Schema-Specification.md, and Technical-Schema-Implementation.md. Inspect existing schemas and tests before editing.
+
+## Context
+
+Zod schemas and inferred TypeScript types already exist in lib/schemas/. This phase is an audit or targeted extension—not permission to recreate the schema layer.
 
 ## Objective
-Implement or verify Zod schemas and inferred TypeScript types. Do not build UI or the full Content Engine.
+
+Keep the data contracts complete, consistent, tested, and aligned with existing JSON/MDX content.
 
 ## Requirements
-1. Inspect project, schemas and tests first.
-2. Install Zod only if absent and required.
-3. Implement shared, profile, experience, education, career-interest, Knowledge, Project and certification-related schemas as specified.
-4. Preserve the Knowledge discriminated union and Draft/Published validation distinction.
-5. Validate real `YYYY-MM-DD` dates; store date-only strings and format separately.
-6. Infer types with `z.infer`; do not duplicate types manually.
-7. Add valid/invalid schema tests; use clearly labeled fixtures only.
-8. Do not change visual design, routes or UI in this phase.
 
-## Architecture guardrails
-Schema fields, enums, relationships and publication rules are data contracts. Do not change them to simplify UI or satisfy visual styling. Do not infer Project publication from lifecycle status or expose JSON collections without the approved visibility policy.
+1. Inspect common, profile, knowledge, project, certification, and tag schemas plus their tests.
+2. Use Zod as the runtime source of truth and z.infer for TypeScript types.
+3. Validate actual calendar dates in YYYY-MM-DD format; preserve date-only storage.
+4. Preserve Knowledge's type-specific discriminated union and Draft/Published validation behavior.
+5. Preserve Project's separate lifecycle status and publication visibility. visibility must be draft or published; status must never control public access.
+6. Do not add fields, enum values, or alter frontmatter contracts to make UI implementation easier.
+7. Profile and certification collections currently have no per-record visibility field. Do not add one or invent publication semantics without owner approval.
+8. Use fixtures for tests only; never add invented user data as real content.
+9. Add or update focused valid/invalid tests for any approved schema change.
 
-## Verification / stop
-Run schema tests, TypeScript and lint. Report coverage and ambiguities. Wait for approval before Content Engine.
+## Verification
+
+Run:
+- npm run typecheck
+- npm run lint
+- npm run test:run
+- npm run content:validate
+
+Report schema groups reviewed, test coverage, and unresolved data-policy decisions. Do not start unrelated Content Engine or UI work in this phase.
