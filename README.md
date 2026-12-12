@@ -12,15 +12,15 @@ The application is not declared production-deployed. A production domain, owner 
 
 | Route | Status |
 |---|---|
-| \`/\` | Implemented — Home |
-| \`/about\` | Implemented — About |
-| \`/expertise\` | Implemented — Expertise |
-| \`/knowledge\` | Implemented — Knowledge index and search |
-| \`/knowledge/[slug]\` | Implemented — Knowledge detail |
-| \`/projects\` | Implemented — Projects index and search |
-| \`/projects/[slug]\` | Implemented — Project detail |
-| \`/certifications\` | Implemented — Certifications, training, courses, achievements |
-| \`/contact\` | Implemented — Configured contact methods |
+| `/` | Implemented — Home |
+| `/about` | Implemented — About |
+| `/expertise` | Implemented — Expertise |
+| `/knowledge` | Implemented — Knowledge index and search |
+| `/knowledge/[slug]` | Implemented — Knowledge detail |
+| `/projects` | Implemented — Projects index and search |
+| `/projects/[slug]` | Implemented — Project detail |
+| `/certifications` | Implemented — Certifications, training, courses, achievements |
+| `/contact` | Implemented — Configured contact methods |
 
 The Photography Gallery is a separate project and is not part of this repository.
 
