@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { getCachedKnowledge } from "@/lib/content/cached-queries";
 import { ContentCard } from "@/components/content/content-card";
 import { PageShell } from "@/components/layout/page-shell";
+import { getCachedKnowledge } from "@/lib/content/cached-queries";
+import { tagRegistry } from "@/config/tags";
 
 export const metadata: Metadata = {
   title: "Knowledge",
@@ -21,56 +23,99 @@ const categories = [
 export default async function KnowledgePage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string }>;
+  searchParams: Promise<{ type?: string; tag?: string; q?: string }>;
 }) {
   const params = await searchParams;
   const allItems = await getCachedKnowledge();
 
-  const selectedType = categories.some(
-    (category) => category.value === params.type,
-  ) ? params.type : "all";
+  const selectedType = categories.some((category) => category.value === params.type)
+    ? params.type ?? "all"
+    : "all";
+  const availableTags = [...new Set(allItems.flatMap((item) => item.frontmatter.tags))];
+  const selectedTag = availableTags.includes(params.tag ?? "") ? params.tag ?? "" : "";
+  const query = (params.q ?? "").trim().slice(0, 100).toLowerCase();
 
-  const items = selectedType === "all"
-    ? allItems
-    : allItems.filter(
-        (item) => item.frontmatter.type === selectedType,
-      );
+  const items = allItems.filter((item) => {
+    const data = item.frontmatter;
+    const typeMatch = selectedType === "all" || data.type === selectedType;
+    const tagMatch = !selectedTag || data.tags.includes(selectedTag);
+    const searchText = [
+      data.title,
+      data.summary,
+      data.type,
+      data.tags.join(" "),
+      item.content,
+    ].join(" ").toLowerCase();
+
+    return typeMatch && tagMatch && (!query || searchText.includes(query));
+  });
+
+  function filterHref(type: string) {
+    const search = new URLSearchParams();
+    if (type !== "all") search.set("type", type);
+    if (selectedTag) search.set("tag", selectedTag);
+    if (query) search.set("q", query);
+    const suffix = search.toString();
+    return suffix ? "/knowledge?" + suffix : "/knowledge";
+  }
 
   return (
     <PageShell
       eyebrow="KNOWLEDGE BASE / 01"
       title="Knowledge & notes"
-      description="Technical documentation, practical labs, troubleshooting notes, and engineering guides."
+      description="A technical archive for concepts, hands-on labs, troubleshooting records, and practical guides."
     >
+      <form className="content-search" action="/knowledge" method="get">
+        <label htmlFor="knowledge-search">Search the archive</label>
+        <div className="content-search-controls">
+          <input
+            id="knowledge-search"
+            type="search"
+            name="q"
+            placeholder="Search title, summary, tags, or article text"
+            defaultValue={params.q ?? ""}
+          />
+          {selectedType !== "all" ? <input type="hidden" name="type" value={selectedType} /> : null}
+          <label className="sr-only" htmlFor="knowledge-tag">Filter by topic</label>
+          <select id="knowledge-tag" name="tag" defaultValue={selectedTag}>
+            <option value="">All topics</option>
+            {availableTags.map((tag) => {
+              const registered = tagRegistry.find((item) => item.id === tag);
+              return <option value={tag} key={tag}>{registered?.label ?? tag}</option>;
+            })}
+          </select>
+          <button className="button-primary" type="submit">Search</button>
+        </div>
+      </form>
+
       <nav className="filter-list" aria-label="Knowledge categories">
         {categories.map((category) => (
-          <a
+          <Link
             key={category.value}
-            href={
-              category.value === "all"
-                ? "/knowledge"
-                : `/knowledge?type=${category.value}`
-            }
-            className={
-              selectedType === category.value
-                ? "filter-item active"
-                : "filter-item"
-            }
-            aria-current={
-              selectedType === category.value ? "page" : undefined
-            }
+            href={filterHref(category.value)}
+            className={selectedType === category.value ? "filter-item active" : "filter-item"}
+            aria-current={selectedType === category.value ? "page" : undefined}
           >
             {category.label}
-          </a>
+          </Link>
         ))}
       </nav>
+
+      <div className="listing-status" aria-live="polite">
+        <span>{items.length} {items.length === 1 ? "entry" : "entries"}</span>
+        {query ? <span>Search: “{params.q}”</span> : null}
+        {selectedTag ? <span>Topic: {selectedTag.replaceAll("-", " ")}</span> : null}
+        {(query || selectedTag || selectedType !== "all") ? (
+          <Link href="/knowledge">Clear filters</Link>
+        ) : null}
+      </div>
 
       {items.length > 0 ? (
         <div className="content-grid">
           {items.map((item) => (
             <ContentCard
               key={item.frontmatter.id}
-              href={`/knowledge/${item.frontmatter.slug}`}
+              href={"/knowledge/" + item.frontmatter.slug}
               eyebrow={item.frontmatter.type}
               title={item.frontmatter.title}
               description={item.frontmatter.summary}
@@ -81,10 +126,11 @@ export default async function KnowledgePage({
         </div>
       ) : (
         <div className="empty-panel">
-          <h2>No published articles yet</h2>
+          <h2>{allItems.length === 0 ? "No published articles yet" : "No matching articles"}</h2>
           <p>
-            Content will appear here after an MDX article
-            has been published.
+            {allItems.length === 0
+              ? "Add an MDX article with status set to published to build the archive."
+              : "Try a different search term or clear one of the filters."}
           </p>
         </div>
       )}

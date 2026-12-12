@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import { getCachedProjects } from "@/lib/content/cached-queries";
 import { ContentCard } from "@/components/content/content-card";
 import { PageShell } from "@/components/layout/page-shell";
+import { getCachedProjects } from "@/lib/content/cached-queries";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -19,56 +20,84 @@ const categories = [
 export default async function ProjectsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const params = await searchParams;
   const allItems = await getCachedProjects();
 
-  const selectedCategory = categories.some(
-    (category) => category.value === params.category,
-  ) ? params.category : "all";
+  const selectedCategory = categories.some((category) => category.value === params.category)
+    ? params.category ?? "all"
+    : "all";
+  const query = (params.q ?? "").trim().slice(0, 100).toLowerCase();
 
-  const items = selectedCategory === "all"
-    ? allItems
-    : allItems.filter(
-        (item) => item.frontmatter.category === selectedCategory,
-      );
+  const items = allItems.filter((item) => {
+    const data = item.frontmatter;
+    const categoryMatch = selectedCategory === "all" || data.category === selectedCategory;
+    const searchText = [
+      data.title,
+      data.summary,
+      data.objective,
+      data.role,
+      data.technologies.join(" "),
+      item.content,
+    ].join(" ").toLowerCase();
+
+    return categoryMatch && (!query || searchText.includes(query));
+  });
+
+  function filterHref(category: string) {
+    const search = new URLSearchParams();
+    if (category !== "all") search.set("category", category);
+    if (query) search.set("q", query);
+    const suffix = search.toString();
+    return suffix ? "/projects?" + suffix : "/projects";
+  }
 
   return (
     <PageShell
       eyebrow="SELECTED WORK / 02"
       title="Projects"
-      description="Practical experiments, infrastructure builds, and technical work."
+      description="Engineering case files documenting objectives, implementation, and verification where those details are ready to share."
     >
+      <form className="content-search" action="/projects" method="get">
+        <label htmlFor="project-search">Search projects</label>
+        <div className="content-search-controls">
+          <input
+            id="project-search"
+            type="search"
+            name="q"
+            placeholder="Search title, objective, technology, or project notes"
+            defaultValue={params.q ?? ""}
+          />
+          <button className="button-primary" type="submit">Search</button>
+        </div>
+      </form>
+
       <nav className="filter-list" aria-label="Project categories">
         {categories.map((category) => (
-          <a
+          <Link
             key={category.value}
-            href={
-              category.value === "all"
-                ? "/projects"
-                : `/projects?category=${category.value}`
-            }
-            className={
-              selectedCategory === category.value
-                ? "filter-item active"
-                : "filter-item"
-            }
-            aria-current={
-              selectedCategory === category.value ? "page" : undefined
-            }
+            href={filterHref(category.value)}
+            className={selectedCategory === category.value ? "filter-item active" : "filter-item"}
+            aria-current={selectedCategory === category.value ? "page" : undefined}
           >
             {category.label}
-          </a>
+          </Link>
         ))}
       </nav>
+
+      <div className="listing-status" aria-live="polite">
+        <span>{items.length} {items.length === 1 ? "project" : "projects"}</span>
+        {query ? <span>Search: “{params.q}”</span> : null}
+        {query || selectedCategory !== "all" ? <Link href="/projects">Clear filters</Link> : null}
+      </div>
 
       {items.length > 0 ? (
         <div className="content-grid">
           {items.map((item) => (
             <ContentCard
               key={item.frontmatter.id}
-              href={`/projects/${item.frontmatter.slug}`}
+              href={"/projects/" + item.frontmatter.slug}
               eyebrow={item.frontmatter.category}
               title={item.frontmatter.title}
               description={item.frontmatter.summary}
@@ -79,10 +108,11 @@ export default async function ProjectsPage({
         </div>
       ) : (
         <div className="empty-panel">
-          <h2>No published projects yet</h2>
+          <h2>{allItems.length === 0 ? "No published projects yet" : "No matching projects"}</h2>
           <p>
-            Projects will appear here after an MDX project
-            has been published.
+            {allItems.length === 0
+              ? "Add an MDX project and set visibility to published when it is ready to share."
+              : "Try a different search term or clear the category filter."}
           </p>
         </div>
       )}

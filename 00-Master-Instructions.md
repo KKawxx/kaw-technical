@@ -24,7 +24,7 @@ All project documents are located at the repository root unless a path explicitl
 - Supporting visual details: Design-Direction.md, Brand-Color-System.md, Typography-Specification.md
 - Data contracts: Content-Schema-Specification.md
 - Technical architecture and security: Technical-Schema-Implementation.md
-- Current content integration: docs/CONTENT-INTEGRATION.md and docs/MDX-GUIDE.md
+- Current content integration and editing: docs/CONTENT-INTEGRATION.md, docs/CONTENT-EDITING-GUIDE.md and docs/MDX-GUIDE.md
 - Task boundaries: the user's current request and relevant phase prompt
 
 DESIGN_SYSTEM.md overrides older visual descriptions. Content and technical contracts remain authoritative for their own concerns. Do not change one domain's contract to satisfy another.
@@ -60,7 +60,7 @@ Visual work belongs in presentation components, page composition, CSS, and seman
 - Do not expose confidential employer/customer information, credentials, tokens, private IPs, production configurations, or internal diagrams.
 - Knowledge draft exclusion must hold at query, route, search, metadata, and sitemap layers.
 - Project publication uses visibility (draft/published), not lifecycle status.
-- Profile and certification JSON do not currently define per-record visibility. Do not expose these collections in new public pages until the owner-approved data policy is clear.
+- Profile and certification JSON are public portfolio content when intentionally populated. Only enter records and fields meant for public viewing; keep private contact details and confidential information out. Optional contact fields render only when explicitly populated.
 - Only trusted repository-controlled MDX may be rendered. Preserve existing MDX security constraints.
 
 ## 6. Engineering workflow

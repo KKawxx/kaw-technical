@@ -4,23 +4,25 @@ A personal portfolio and technical knowledge base focused on network engineering
 
 ## Project status
 
-**Development in progress.** The Next.js application foundation, server-side content processing, Knowledge pages, Projects pages, validation, and automated quality checks are established. The full Portfolio information architecture and visual system are documented; several public-facing pages are still planned.
+**Portfolio v1.0 implementation is complete.** All agreed public routes, content-driven page rendering, search and filtering, responsive navigation, metadata, sitemap/robots support, validation, and content editing documentation are in place.
 
-### Current routes
+The application is not declared production-deployed. A production domain, owner review of a deployment preview, and explicit deployment approval are still required.
+
+### Routes
 
 | Route | Status |
 |---|---|
 | `/` | Implemented — Home |
-| `/knowledge` | Implemented — Knowledge index |
+| `/about` | Implemented — About |
+| `/expertise` | Implemented — Expertise |
+| `/knowledge` | Implemented — Knowledge index and search |
 | `/knowledge/[slug]` | Implemented — Knowledge detail |
-| `/projects` | Implemented — Projects index |
+| `/projects` | Implemented — Projects index and search |
 | `/projects/[slug]` | Implemented — Project detail |
-| `/about` | Planned |
-| `/expertise` | Planned |
-| `/certifications` | Planned |
-| `/contact` | Planned |
+| `/certifications` | Implemented — Certifications, training, courses, achievements |
+| `/contact` | Implemented — Configured contact methods |
 
-The planned routes must be implemented using the existing content and query architecture. Do not scaffold duplicate systems.
+The Photography Gallery is a separate project and is not part of this repository.
 
 ## Technology
 
@@ -38,7 +40,7 @@ The planned routes must be implemented using the existing content and query arch
 | Markdown | remark-gfm |
 | Code highlighting | highlight.js |
 | Tests | Vitest 5 |
-| Hosting target | Vercel (production deployment is not asserted by this repository documentation) |
+| Hosting target | Vercel |
 
 Exact dependency resolutions are recorded in package-lock.json. Do not update the framework or dependencies as part of a visual task without a separate compatibility review.
 
@@ -56,11 +58,9 @@ npm run dev
 
 Open http://localhost:3000.
 
-On Windows with nvm-windows, run the equivalent commands in PowerShell. Do not use a different Node version without updating and validating the runtime requirements consistently.
+On Windows with nvm-windows, run the equivalent commands in PowerShell.
 
 ## Quality commands
-
-Run the complete local quality sequence before considering a code change complete:
 
 ~~~bash
 npm run typecheck
@@ -70,23 +70,11 @@ npm run content:validate
 npm run build
 ~~~
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run typecheck` | Run TypeScript without emitting files |
-| `npm run lint` | Run ESLint |
-| `npm run test:run` | Run Vitest once (non-interactive) |
-| `npm run test` | Start Vitest in its default interactive mode |
-| `npm run content:validate` | Validate JSON and MDX content collections |
-| `npm run build` | Create a production build |
-| `npm run start` | Run the production server after a successful build |
-
-GitHub Actions runs the same quality gates for pull requests and pushes to main. A successful local command must be based on its actual output; do not infer success from a previous run.
+Run the full sequence before considering a change complete. GitHub Actions runs the same quality gates for pull requests and pushes to main.
 
 ## Repository guide
 
 ### Project and design decisions
-
 - Master-Project-Brief.md — goals, scope, architecture, and delivery criteria.
 - Information-Architecture.md — navigation, sitemap, and route responsibilities.
 - DESIGN_SYSTEM.md — visual source of truth for the Portfolio.
@@ -95,40 +83,47 @@ GitHub Actions runs the same quality gates for pull requests and pushes to main.
 - Typography-Specification.md — typography roles, scale, and font decision process.
 
 ### Content and implementation contracts
-
 - Content-Schema-Specification.md — JSON/MDX data contracts.
 - Technical-Schema-Implementation.md — validation, loading, rendering, security, and query architecture.
 - docs/CONTENT-INTEGRATION.md — current content-to-route integration.
+- docs/CONTENT-EDITING-GUIDE.md — practical guide to adding and editing portfolio data.
 - docs/MDX-GUIDE.md — MDX authoring and security restrictions.
 
 ### AI and engineering instructions
-
 - AGENTS.md — repository-level coding guidance and generated Next.js agent rules.
 - 00-Master-Instructions.md — project-wide AI instructions.
-- 01-Project-Setup.md through 05-Testing-Deployment.md — phase-specific prompts.
+- 01-Project-Setup.md through 05-Testing-Deployment.md — phase-specific prompts and historical implementation guidance.
 
-All documentation references use the files' actual repository-root locations. Update the source-of-truth specification first, then align dependent prompts.
+## Content model and public data policy
 
-## Content model
+All records intentionally placed in the following files are portfolio-public and may be rendered on the corresponding public pages:
+- content/profile/personal.json
+- content/profile/experience.json
+- content/profile/education.json
+- content/profile/career-interests.json
+- content/certifications/*.json
 
-- Structured profile and certification records are stored as JSON under content/profile/ and content/certifications/.
-- Knowledge articles are MDX under content/knowledge/.
-- Project case studies are MDX under content/projects/.
-- Knowledge publication uses the status field: draft or published.
-- Project publication uses visibility: draft or published. Project status is a separate lifecycle field and must never be used as a publication flag.
-- Profile and certification JSON currently have no per-record visibility field. Do not expose those collections in new public pages until their public-data policy is explicitly approved. Never put private or confidential information in public repository content.
+Only place information in these files when it is intended for public viewing. Omit private contact details, personal identifiers, confidential employment information, and any credential data that should not be public. Optional fields such as email, resume, avatar, and socialLinks are shown only when explicitly populated.
 
-The application UI currently uses cached wrappers in lib/content/cached-queries.ts over lib/content/query-service.ts. lib/content/content-queries.ts is a separate query/validation module with its own consumers and tests. Inspect both before changing query behavior; do not introduce a third query API or assume they are interchangeable.
+Knowledge and Projects use MDX:
+- Knowledge publication uses status: draft or published.
+- Project publication uses visibility: draft or published.
+- Project status is a separate lifecycle field and must never be used as a publication flag.
+- Draft content remains absent from public lists, detail routes, search, metadata, and sitemap.
 
-## Security and privacy
+See docs/CONTENT-EDITING-GUIDE.md for exact examples and editing steps.
+
+The application uses cached wrappers in lib/content/cached-queries.ts over lib/content/query-service.ts. lib/content/content-queries.ts is a separate module with its own consumers and tests. Inspect both before changing query behavior; do not introduce a third query API or assume they are interchangeable.
+
+## SEO and deployment
+
+Set NEXT_PUBLIC_SITE_URL to the real canonical production origin (for example, the actual HTTPS domain you own) when configuring production. The sitemap stays empty until this value is set, so the repository does not publish an invented domain. Vercel Preview deployments are disallowed by robots.txt; production is crawlable.
+
+Production deployment requires explicit owner approval and a verified Vercel deployment. Do not commit secrets or environment values.
+
+## Security
 
 - Only trusted, repository-controlled MDX is rendered.
-- Preserve the existing MDX validation and rendering restrictions.
+- Preserve existing MDX validation and rendering restrictions.
 - Keep filesystem access and content-loading internals server-side.
 - Never commit credentials, tokens, private IP addresses, customer names, internal network diagrams, or confidential production configurations.
-- Do not invent personal details, employment claims, certifications, achievements, project results, or contact URLs.
-- Production deployment requires explicit owner approval and a verified Vercel deployment.
-
-## Scope boundary
-
-The Photography Gallery is a separate future project with its own repository, Vercel project, subdomain, brief, and art direction. It is not a Portfolio route or feature. Do not add Gallery routes, components, navigation, content models, assets, or deployment configuration here.
