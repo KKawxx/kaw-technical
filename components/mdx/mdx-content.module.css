@@ -1,0 +1,147 @@
+﻿.content {
+  width: 100%;
+  color: #A9B2B7;
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.content :global(.kaw-mdx-h1),
+.content :global(.kaw-mdx-h2),
+.content :global(.kaw-mdx-h3) {
+  color: #F0F1EF;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.content :global(.kaw-mdx-h1) {
+  margin: 2.5rem 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.content :global(.kaw-mdx-h2) {
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #414B50;
+  font-size: 1.7rem;
+}
+
+.content :global(.kaw-mdx-h3) {
+  margin: 1.8rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.content :global(.kaw-mdx-paragraph) {
+  margin: 1rem 0;
+}
+
+.content :global(.kaw-mdx-link) {
+  color: #D58A6B;
+  text-decoration: underline;
+  text-decoration-color: #C4775A80;
+  text-underline-offset: 4px;
+}
+
+.content :global(.kaw-mdx-list) {
+  margin: 1rem 0;
+  padding-left: 1.6rem;
+  list-style: disc;
+}
+
+.content :global(.kaw-mdx-ordered-list) {
+  list-style: decimal;
+}
+
+.content :global(.kaw-mdx-list-item) {
+  padding-left: 0.3rem;
+  margin: 0.35rem 0;
+}
+
+.content :global(.kaw-mdx-blockquote) {
+  margin: 1.5rem 0;
+  padding: 0.8rem 1.2rem;
+  border-left: 3px solid #C4775A;
+  background: #293238;
+  color: #F0F1EF;
+}
+
+.content :global(.kaw-mdx-divider) {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid #414B50;
+}
+
+.content :global(.kaw-mdx-table-wrapper) {
+  margin: 1.5rem 0;
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #414B50;
+  border-radius: 8px;
+}
+
+.content :global(.kaw-mdx-table) {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+.content :global(.kaw-mdx-table th),
+.content :global(.kaw-mdx-table td) {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #414B50;
+  text-align: left;
+}
+
+.content :global(.kaw-mdx-table th) {
+  background: #293238;
+  color: #F0F1EF;
+}
+
+.content :global(.kaw-mdx-code) {
+  margin: 1.5rem 0;
+  padding: 1.2rem;
+  overflow-x: auto;
+  border: 1px solid #414B50;
+  border-radius: 8px;
+  background: #171D21;
+  color: #E5E9E7;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.content :global(.kaw-mdx-inline-code) {
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: #343E44;
+  color: #D58A6B;
+  font-size: 0.9em;
+}
+
+.content :global(.kaw-mdx-image) {
+  margin: 2rem 0;
+}
+
+.content :global(.kaw-mdx-image img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #414B50;
+  border-radius: 8px;
+}
+
+.content :global(.kaw-mdx-image figcaption) {
+  margin-top: 0.5rem;
+  color: #7E8A90;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.content :global(.kaw-mdx-task-item) {
+  list-style: none;
+}
+
+.content :global(.kaw-mdx-task-item input) {
+  margin-right: 0.5rem;
+  accent-color: #C4775A;
+}
