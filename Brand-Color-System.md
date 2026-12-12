@@ -33,7 +33,7 @@ Use semantic roles rather than raw color values in components. Suggested CSS var
   --color-text: #E5E0D6;
   --color-text-secondary: #A6A49E;
   --color-text-muted: #777B80;
-  --color-border: #20252B;
+  --color-border: #777B80;
   --color-border-on-paper: #B8B1A5;
   --color-border-strong: #050607;
   --color-accent: #A83238;
@@ -43,7 +43,7 @@ Use semantic roles rather than raw color values in components. Suggested CSS var
 }
 ~~~
 
-The dark border token reuses Deep Graphite for subtle rules on Carbon Black; use Light Border and Border Black for the defined light-surface treatments. Verify final dividers in context.
+The dark border token reuses the approved Muted Text value for non-text structural rules; do not reuse it for essential small text. Use Light Border and Border Black for the defined light-surface treatments. Verify final dividers in context.
 
 ## 3. Contrast constraints
 
