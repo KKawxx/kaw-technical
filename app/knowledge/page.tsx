@@ -28,12 +28,21 @@ export default async function KnowledgePage({
   const params = await searchParams;
   const allItems = await getCachedKnowledge();
 
-  const selectedType = categories.some((category) => category.value === params.type)
-    ? params.type ?? "all"
+  const rawQuery = (params.q ?? "").trim().slice(0, 100);
+  const commandTokens = rawQuery.split(/\\s+/).filter(Boolean);
+  const typeCommand = commandTokens.find((token) => token.toLowerCase().startsWith("type:"))?.slice(5).toLowerCase();
+  const tagCommand = commandTokens.find((token) => token.toLowerCase().startsWith("tag:"))?.slice(4).toLowerCase();
+  const selectedTypeCandidate = params.type ?? typeCommand;
+  const selectedType = categories.some((category) => category.value === selectedTypeCandidate)
+    ? selectedTypeCandidate ?? "all"
     : "all";
   const availableTags = [...new Set(allItems.flatMap((item) => item.frontmatter.tags))];
-  const selectedTag = availableTags.includes(params.tag ?? "") ? params.tag ?? "" : "";
-  const query = (params.q ?? "").trim().slice(0, 100).toLowerCase();
+  const tagCandidate = params.tag ?? tagCommand ?? "";
+  const selectedTag = availableTags.find((tag) => tag.toLowerCase() === tagCandidate.toLowerCase()) ?? "";
+  const query = commandTokens
+    .filter((token) => !token.toLowerCase().startsWith("type:") && !token.toLowerCase().startsWith("tag:"))
+    .join(" ")
+    .toLowerCase();
 
   const items = allItems.filter((item) => {
     const data = item.frontmatter;
@@ -72,7 +81,7 @@ export default async function KnowledgePage({
             id="knowledge-search"
             type="search"
             name="q"
-            placeholder="Search title, summary, tags, or article text"
+            placeholder="Try: cisco tag:firewall type:labs"
             defaultValue={params.q ?? ""}
           />
           {selectedType !== "all" ? <input type="hidden" name="type" value={selectedType} /> : null}
@@ -103,7 +112,8 @@ export default async function KnowledgePage({
 
       <div className="listing-status" aria-live="polite">
         <span>{items.length} {items.length === 1 ? "entry" : "entries"}</span>
-        {query ? <span>Search: “{params.q}”</span> : null}
+        {query ? <span>Search: “{query}”</span> : null}
+        {typeCommand ? <span>Type command: {typeCommand}</span> : null}
         {selectedTag ? <span>Topic: {selectedTag.replaceAll("-", " ")}</span> : null}
         {(query || selectedTag || selectedType !== "all") ? (
           <Link href="/knowledge">Clear filters</Link>
