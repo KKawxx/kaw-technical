@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "netcare-network-engineer",
+    "company": "NetCare Solutions",
+    "position": "Network Engineer",
+    "department": "System Integration (SI)",
+    "employmentType": "Full-time",
+    "location": "Thailand",
+    "startDate": "2026-12-01",
+    "endDate": null,
+    "current": true,
+    "summary": "Support network and security system-integration delivery across lab and onsite environments, working with senior engineers on configuration, installation, maintenance, and troubleshooting.",
+    "responsibilities": [
+      "Assist with Cisco switch configuration, including VLANs, inter-VLAN connectivity, and port assignments.",
+      "Support Fortinet and Palo Alto firewall configuration, policy work, installation, and troubleshooting under senior engineer guidance.",
+      "Participate in onsite implementation, preventive maintenance, and technical verification."
+    ],
+    "technologies": [
+      "Cisco Switching",
+      "VLAN",
+      "Fortinet FortiGate",
+      "Palo Alto Networks",
+      "TCP/IP"
+    ]
+  },
+  {
+    "id": "netcare-network-engineer-intern",
+    "company": "NetCare Solutions",
+    "position": "Network Engineer Intern",
+    "department": "System Integration (SI)",
+    "employmentType": "Internship",
+    "location": "Thailand",
+    "startDate": "2026-01-01",
+    "endDate": "2026-04-01",
+    "current": false,
+    "summary": "Completed a network engineering internship supporting system-integration work through lab practice, onsite activities, and supervised configuration and troubleshooting.",
+    "responsibilities": [
+      "Practised Cisco switching tasks including VLAN configuration, inter-VLAN connectivity, and port assignment.",
+      "Assisted with Fortinet and Palo Alto firewall configuration and policy troubleshooting under senior engineer guidance.",
+      "Supported onsite work, preventive maintenance, and senior-engineer troubleshooting."
+    ],
+    "technologies": [
+      "Cisco Networking",
+      "Fortinet",
+      "Palo Alto Networks",
+      "VLAN",
+      "Network Troubleshooting"
+    ]
+  }
+]
