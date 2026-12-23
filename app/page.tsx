@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentCard } from "@/components/content/content-card";
+import { InteractiveFieldLab } from "@/components/interactive/interactive-field-lab";
 import {
   getCachedCareerInterests,
   getCachedKnowledge,
@@ -65,6 +66,8 @@ export default async function HomePage() {
         </div>
         <div className="kaw-v3-cover-foot"><span>COMPUTER ENGINEERING / SYSTEM INTEGRATION</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
+
+      <InteractiveFieldLab />
 
       <section className="kaw-v3-strip" aria-label="Portfolio overview">
         <div><span>01</span><strong>{allProjects.length.toString().padStart(2, "0")}</strong><small>PROJECT FILES</small></div>
