@@ -8,6 +8,7 @@ import "./globals.css";
 import "./portfolio.css";
 import "./v2.css";
 import "./visual-redesign.css";
+import "./interactive-field-lab.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

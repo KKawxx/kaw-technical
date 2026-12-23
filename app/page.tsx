@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentCard } from "@/components/content/content-card";
+import { InteractiveFieldLab } from "@/components/interactive/interactive-field-lab";
 import {
   getCachedCareerInterests,
   getCachedKnowledge,
@@ -48,6 +49,7 @@ export default async function HomePage() {
             <div className="kaw-v3-actions">
               <Link className="kaw-v3-button kaw-v3-button-primary" href="/projects">Explore selected work <span>↗</span></Link>
               <Link className="kaw-v3-button kaw-v3-button-ghost" href="/about">About me <span>↗</span></Link>
+              <Link className="kaw-v3-button kaw-v3-button-ghost" href="#field-lab">Enter the lab <span>↓</span></Link>
             </div>
             <div className="kaw-v3-location"><span>BASED IN</span><strong>{profile.location ?? "Thailand"}</strong></div>
           </div>
@@ -72,6 +74,8 @@ export default async function HomePage() {
         <div><span>03</span><strong>{interests.interests.length.toString().padStart(2, "0")}</strong><small>AREAS OF INTEREST</small></div>
         <div className="kaw-v3-strip-note">A WORK IN PROGRESS — ALWAYS TESTING, ALWAYS DOCUMENTING.</div>
       </section>
+
+      <InteractiveFieldLab />
 
       <section className="kaw-v3-section kaw-v3-focus">
         <div className="kaw-v3-section-label"><span>01 / AREAS OF INTEREST</span><span>WHAT I’M EXPLORING</span></div>
