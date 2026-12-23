@@ -1,0 +1,113 @@
+---
+id: vlan-segmentation-inter-vlan-routing
+title: "VLAN Segmentation: Access Ports, Trunks, and Inter-VLAN Routing"
+slug: vlan-segmentation-inter-vlan-routing
+type: technical-notes
+summary: A practical introduction to VLAN boundaries, access and trunk ports, and the Layer 3 path required for communication between VLANs.
+tags:
+  - networking
+  - cisco
+  - vlan
+  - routing
+  - switching
+status: published
+createdAt: "2026-12"
+updatedAt: "2026-12"
+publishedAt: "2026-12"
+featured: true
+difficulty: beginner
+concepts:
+  - VLANs create separate Layer 2 broadcast domains on a switched network.
+  - Access ports normally carry one data VLAN, while trunk ports carry multiple VLANs using tagging.
+  - Devices in different VLANs need a Layer 3 gateway to communicate.
+  - A trunk's native VLAN and allowed VLAN list affect which traffic can cross an uplink.
+keyPoints:
+  - Confirm endpoint VLAN membership before troubleshooting routing.
+  - Check trunk state, allowed VLANs, and native VLAN consistency on both ends.
+  - Verify the SVI or router subinterface, gateway address, and routing table.
+  - Test the path one step at a time, from endpoint to gateway to remote subnet.
+references:
+  - title: Cisco IOS XE 17 - Interface Characteristics Configuration Guide
+    url: https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/infra/interface-characteristics/interface-characteristics-configuration-guide.html
+  - title: Configure Inter-VLAN Routing with Catalyst Switches
+    url: https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html
+seo:
+  title: VLAN Segmentation and Inter-VLAN Routing | KAW.
+  description: Beginner-friendly notes on access ports, 802.1Q trunks, VLAN gateways, and a structured verification checklist.
+  noIndex: false
+---
+
+## 1. Start with the Layer 2 boundary
+
+A VLAN is a logical Layer 2 segment. Hosts in the same VLAN can communicate within that broadcast domain, while traffic between different VLANs must pass through a Layer 3 device.
+
+Segmentation is useful for separating groups of devices, reducing the scope of broadcasts, and creating clearer boundaries for network policy. A VLAN by itself is not a complete security control; routing and firewall or ACL policy determine what communication is permitted between segments.
+
+## 2. Access ports and trunk ports
+
+### Access port
+
+An access port is normally assigned to one data VLAN. Frames sent by an endpoint are treated as belonging to that VLAN, so the connected device does not usually need to tag its traffic.
+
+Illustrative Cisco IOS-style configuration:
+
+    interface GigabitEthernet1/0/10
+     switchport mode access
+     switchport access vlan 20
+
+### Trunk port
+
+A trunk carries traffic for multiple VLANs across a switch-to-switch or switch-to-router link. With IEEE 802.1Q, VLAN tags identify the VLAN for each frame. The native VLAN is used for untagged traffic, so both ends of a trunk should agree on the native VLAN.
+
+Illustrative Cisco IOS-style configuration:
+
+    interface GigabitEthernet1/0/48
+     switchport mode trunk
+     switchport trunk allowed vlan 10,20,99
+
+These snippets are examples, not a device-specific deployment recipe. Confirm syntax and supported features for the exact switch model and software before applying a configuration.
+
+## 3. How inter-VLAN routing works
+
+A host sends traffic for a remote subnet to its default gateway. That gateway performs Layer 3 routing between VLANs. Common designs include:
+
+- **Layer 3 switch:** each VLAN has a switched virtual interface (SVI), and the switch routes between the connected subnets.
+- **Router-on-a-stick:** a router uses 802.1Q subinterfaces over one physical trunk.
+- **Firewall interfaces or subinterfaces:** a firewall provides the gateways and can apply security policy between segments.
+
+The correct design depends on the network topology, device capabilities, security requirements, and routing plan.
+
+## 4. A practical verification sequence
+
+When a host cannot reach another VLAN, verify the path in order:
+
+1. **Endpoint and access port:** confirm the endpoint's IP address, subnet mask, default gateway, and assigned switch VLAN.
+2. **VLAN existence:** confirm the VLAN is present and active on the relevant switches.
+3. **Uplink trunk:** check that the required VLAN is allowed across every trunk in the path and that the native VLAN matches on both ends.
+4. **Layer 3 gateway:** verify the SVI or router subinterface is up and has the expected gateway address.
+5. **Routing and policy:** confirm a route exists to the destination subnet and that an ACL or firewall policy is not blocking the flow.
+6. **End-to-end test:** test the local gateway first, then a known host in the remote subnet, and finally the intended application.
+
+Useful Cisco IOS-style show commands include:
+
+- show vlan brief
+- show interfaces trunk
+- show interfaces GigabitEthernet1/0/48 switchport
+- show ip interface brief
+- show ip route
+
+Command availability and output vary by platform and software release.
+
+## 5. Common failure patterns
+
+| Symptom | What to verify |
+|---|---|
+| One endpoint cannot communicate | Access VLAN, port state, endpoint addressing |
+| A whole VLAN is unreachable across switches | VLAN existence and trunk allowed list |
+| Untagged traffic behaves unexpectedly | Native VLAN consistency |
+| Gateway cannot be reached | SVI/subinterface state, subnet, and Layer 2 membership |
+| Gateway works but remote subnet fails | Routing table, return route, ACL, or firewall policy |
+
+## Key takeaway
+
+Troubleshoot from the edge inward: confirm the endpoint and VLAN first, follow the trunk path, then verify the Layer 3 gateway and any policy between the networks. This keeps the investigation structured instead of changing several settings at once.

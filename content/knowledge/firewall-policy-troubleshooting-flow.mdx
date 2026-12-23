@@ -1,0 +1,116 @@
+---
+id: firewall-policy-troubleshooting-flow
+title: "Firewall Policy Troubleshooting: Trace the Traffic Flow"
+slug: firewall-policy-troubleshooting-flow
+type: technical-notes
+summary: A repeatable way to investigate blocked traffic by checking interfaces and zones, routing, policy matching, NAT, and session logs.
+tags:
+  - firewall
+  - fortinet
+  - palo-alto-networks
+  - network-security
+  - networking
+status: published
+createdAt: "2026-12"
+updatedAt: "2026-12"
+publishedAt: "2026-12"
+featured: true
+difficulty: beginner
+concepts:
+  - A firewall evaluates traffic against interface or zone, address, service or application, and other policy criteria.
+  - Routing determines the egress path; a matching security policy does not replace a valid route.
+  - NAT changes address information and should be checked as part of the same traffic path.
+  - Traffic logs and session details help identify the matched rule and the reason a session ended.
+keyPoints:
+  - Describe one exact flow before changing a policy.
+  - Verify ingress interface or zone and the expected egress route.
+  - Check rule order and all match fields, not only the destination port.
+  - Review NAT and return routing separately from the allow or deny decision.
+  - Use logs and session information to validate the result after a controlled change.
+references:
+  - title: FortiGate 7.6 Administration Guide - Policies
+    url: https://docs.fortinet.com/document/fortigate/7.6.6/administration-guide/118003/policies
+  - title: Palo Alto Networks - Security Policy Rules
+    url: https://docs.paloaltonetworks.com/network-security/security-policy/administration/security-rules
+  - title: Palo Alto Networks - Traffic Logs
+    url: https://docs.paloaltonetworks.com/ngfw/administration/monitoring/view-and-manage-logs/log-types-and-severity-levels
+seo:
+  title: Firewall Policy Troubleshooting | KAW.
+  description: A structured firewall troubleshooting checklist covering traffic definition, zones, routing, rule matching, NAT, and logs.
+  noIndex: false
+---
+
+## 1. Describe one traffic flow
+
+Before opening the firewall policy editor, write down the flow you are investigating:
+
+- Source IP and source zone or interface
+- Destination IP and destination zone or interface
+- Protocol and destination port, or the expected application
+- User or identity requirement, if applicable
+- Time of the test and the exact application or command used
+
+A precise traffic description makes it easier to compare the observed packet with the firewall's policy criteria.
+
+## 2. Follow the packet path in order
+
+### A. Check the interfaces and zones
+
+Confirm that traffic enters through the expected interface and is associated with the expected zone or interface object. A correct address object in the wrong zone does not make a rule match.
+
+### B. Check routing
+
+Verify that the firewall has a valid route toward the destination and selects the expected egress interface or next hop. Also consider the return path: asymmetric routing or a missing route on the remote side can make a permitted session fail.
+
+### C. Check the security policy
+
+Compare the flow with every relevant match field:
+
+- Source and destination address
+- Incoming and outgoing interface or source and destination zone
+- Service, protocol, or application
+- Schedule and user criteria, if configured
+- Policy order and the first rule that matches
+
+Do not assume that opening a port alone will solve the problem. The full traffic tuple and the platform's policy model determine whether a rule matches.
+
+### D. Check NAT
+
+Review source NAT and destination NAT separately from the security-policy decision. Confirm which addresses are expected before and after translation, and verify that the translated destination still has a valid route.
+
+The exact order and interaction of NAT and security policy evaluation are platform- and configuration-dependent. Use the vendor documentation for the specific firewall version.
+
+### E. Review logs and session details
+
+Use traffic logs, policy hit counters, and session information to confirm:
+
+- Whether the traffic reached the firewall
+- Which rule matched, if any
+- Whether the action was allow, deny, or drop
+- Whether the session was created and how it ended
+- Whether the observed addresses match the expected NAT behavior
+
+If logging is disabled on a rule, the absence of a log entry does not by itself prove that no traffic reached the device.
+
+## 3. Vendor concepts to keep in mind
+
+- **FortiGate:** policy matching involves incoming and outgoing interfaces, source and destination addresses, service, schedule, and other configured criteria. Review the routing table and policy route configuration as separate parts of the forwarding path.
+- **Palo Alto Networks:** security rules use attributes such as source and destination zones, addresses, applications, users, and services. Rule order matters because the first matching rule is applied.
+
+The labels and workflow differ between vendors, but the troubleshooting discipline is similar: identify the flow, verify the route, confirm the policy match, inspect NAT, and validate with logs.
+
+## 4. Make changes safely
+
+For a controlled troubleshooting change:
+
+1. Record the current rule and relevant route or NAT settings.
+2. Change only the smallest necessary item.
+3. Test the same source, destination, and application again.
+4. Confirm the result in the logs and from the endpoint.
+5. Document the change and rollback path.
+
+Avoid using a broad any-to-any allow rule as a shortcut. It can hide the actual cause and weaken the intended segmentation.
+
+## Key takeaway
+
+A firewall decision is only one part of a successful connection. The route, policy match, NAT behavior, and return path must all agree. Trace the packet through each stage before changing configuration.
