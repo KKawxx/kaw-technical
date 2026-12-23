@@ -131,7 +131,9 @@ export default async function HomePage() {
           </div>
         ) : <div className="empty-panel"><h3>The technical archive is taking shape.</h3></div>}
       </section>
-\n\n
+
+
+
 <section className="kaw-v3-contact">
         <div><p className="kaw-v3-overline">04 / NEXT CONNECTION</p><h2>Let’s build<br/><em>something solid.</em></h2><p>For conversations about networking, security, infrastructure, or opportunities.</p></div>
         <Link href="/contact" className="kaw-v3-button kaw-v3-button-primary">Get in touch <span>↗</span></Link>
