@@ -1,16 +1,18 @@
-const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DATE_PATTERN = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 
 /**
- * Formats a date-only value without converting it through the local timezone.
- * Stored values use YYYY-MM-DD; the public display uses DD/MM/YYYY.
+ * Formats date values without inventing precision:
+ * YYYY -> YYYY, YYYY-MM -> MM/YYYY, YYYY-MM-DD -> DD/MM/YYYY.
  */
 export function formatDate(value: string | null | undefined): string {
   if (!value) return "";
 
-  const match = DATE_ONLY_PATTERN.exec(value);
+  const match = DATE_PATTERN.exec(value);
   if (!match) return value;
 
   const [, year, month, day] = match;
+  if (!month) return year;
+  if (!day) return month + "/" + year;
   return day + "/" + month + "/" + year;
 }
 
