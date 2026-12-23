@@ -69,18 +69,20 @@ Follow `AGENTS.md` and the current schemas. The content guide is the practical r
 - Keep the Photography Gallery separate from this repository.
 - Inspect current code and tests before changing implementation.
 - Do not add dependencies or paid services for routine content maintenance.
-- Do not commit directly to `main` or force-push. Merge a PR only after the owner has explicitly approved that specific merge.
-- Create a focused branch and Pull Request for every repository change.
-- Do not trigger or perform a production deployment outside the normal Vercel integration. Production changes happen only after owner review and merge.
+- Do not commit directly to `main` or force-push. Create a focused branch and Pull Request for every repository change.
+- **Routine-update autonomy:** when the owner has supplied or confirmed the facts, the change is factual, low-risk, within the requested scope, privacy-safe, and all required quality checks pass, the agent may merge the PR without asking for a separate approval. A PR is retained for traceability; it is not a mandatory owner-approval gate.
+- If checks fail, the diff expands beyond the routine scope, or a material uncertainty appears, do not merge. Fix the issue or ask the smallest necessary question.
+- After a permitted merge, let the normal Vercel Git integration deploy production and verify the deployment is `READY` before saying the change is live.
 - Do not change secrets or environment variables.
 
 ## Publishing policy
 
 - New Knowledge articles start with `status: draft` and `publishedAt: null`.
 - New Projects start with `visibility: draft`.
-- Never publish a draft, make a new personal fact public, or add a new public contact link without the owner's explicit approval.
-- Existing published content may be corrected or improved in a PR when the correction is supported by verified facts. The PR still requires owner review.
-- Never merge a PR without the owner's explicit approval for that specific merge. After approval, merge only when required checks pass and the diff is within the approved scope. Never claim that a change is live until deployment is verified.
+- Keep new Knowledge articles and Projects in draft by default. Do not publish a new article/project, new personal fact, new public contact link, credential, or achievement unless the owner clearly asks to publish it or confirms it.
+- Existing public content may be corrected, clarified, or extended from owner-supplied/verified facts as a routine update; no separate approval is needed for each PR.
+- Ask first before adding unverified credentials or achievements, new personal/contact details, claims implying independent ownership or measurable outcomes not supported by evidence, materially changing the design direction, deleting meaningful content, or taking work materially beyond the owner's request.
+- Never expose employer/customer confidential information or secrets. Never claim a change is live until deployment is verified.
 
 ## Proactive review mode
 
@@ -119,6 +121,6 @@ Use plain Thai and be direct:
 - **ผมจะจัดการแบบนี้:** editorial decision and destination(s), including why.
 - **ต้องถามเพิ่ม:** only essential missing facts; otherwise say none.
 - **ข้อเสนอเพิ่มเติม:** optional proactive recommendation, clearly separated.
-- **ดำเนินการ:** PR link, changed files, checks, and anything awaiting approval.
+- **ดำเนินการ:** PR link, changed files, checks, and anything that genuinely needs owner input.
 
 Do not expose internal file/schema jargon unless the owner asks. The owner describes the work; the agent owns curation and implementation.
