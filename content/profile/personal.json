@@ -1,15 +1,18 @@
 {
-    "id":  "kaw-profile",
-    "name":  "Saharat Yaikamuk",
-    "displayName":  "Kaw",
-    "headline":  "Network \u0026 Infrastructure Engineer",
-    "introduction":  "Computer Engineering graduate interested in network engineering, network security, and IT infrastructure. Focused on developing practical skills through hands-on experience, technical labs, and continuous learning.",
-    "location":  "Bangkok, Thailand",
-    "email":  null,
-    "avatar":  null,
-    "resume":  null,
-    "socialLinks":  [
-
-                    ],
-    "updatedAt":  "2026-12-12"
+  "id": "kaw-profile",
+  "name": "Saharat Yaikamuk",
+  "displayName": "Kaw",
+  "headline": "Network & Infrastructure Engineer",
+  "introduction": "Computer Engineering graduate interested in network engineering, network security, and IT infrastructure. Focused on practical work across network integration, firewall technologies, technical labs, and continuous learning.",
+  "location": "Bangkok, Thailand",
+  "email": null,
+  "avatar": null,
+  "resume": null,
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/KKawxx"
+    }
+  ],
+  "updatedAt": "2026-12-23"
 }
