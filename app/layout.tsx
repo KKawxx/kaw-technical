@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 
 import "./globals.css";
 import "./portfolio.css";
+import "./v2.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
