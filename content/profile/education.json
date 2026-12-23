@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "mfu-computer-engineering",
+    "institution": "Mae Fah Luang University — School of Applied Digital Technology",
+    "degree": "Bachelor's degree",
+    "major": "Computer Engineering",
+    "startDate": "2022-01-01",
+    "endDate": "2026-01-01",
+    "gpax": 3.42,
+    "description": "Completed a degree in Computer Engineering."
+  }
+]
