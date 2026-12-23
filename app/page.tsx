@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContentCard } from "@/components/content/content-card";
-import { InteractiveFieldLab } from "@/components/interactive/interactive-field-lab";
 import {
   getCachedCareerInterests,
   getCachedKnowledge,
@@ -49,7 +48,6 @@ export default async function HomePage() {
             <div className="kaw-v3-actions">
               <Link className="kaw-v3-button kaw-v3-button-primary" href="/projects">Explore selected work <span>↗</span></Link>
               <Link className="kaw-v3-button kaw-v3-button-ghost" href="/about">About me <span>↗</span></Link>
-              <Link className="kaw-v3-button kaw-v3-button-ghost" href="#field-lab">Enter the lab <span>↓</span></Link>
             </div>
             <div className="kaw-v3-location"><span>BASED IN</span><strong>{profile.location ?? "Thailand"}</strong></div>
           </div>
@@ -134,9 +132,9 @@ export default async function HomePage() {
         ) : <div className="empty-panel"><h3>The technical archive is taking shape.</h3></div>}
       </section>
 
-      <InteractiveFieldLab />\n\n      <InteractiveFieldLab />
 
-      <section className="kaw-v3-contact">
+
+<section className="kaw-v3-contact">
         <div><p className="kaw-v3-overline">04 / NEXT CONNECTION</p><h2>Let’s build<br/><em>something solid.</em></h2><p>For conversations about networking, security, infrastructure, or opportunities.</p></div>
         <Link href="/contact" className="kaw-v3-button kaw-v3-button-primary">Get in touch <span>↗</span></Link>
         <div className="kaw-v3-contact-mark">KAW<span>.</span></div>
