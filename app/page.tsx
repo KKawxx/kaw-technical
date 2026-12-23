@@ -75,7 +75,7 @@ export default async function HomePage() {
         <div className="kaw-v3-strip-note">A WORK IN PROGRESS — ALWAYS TESTING, ALWAYS DOCUMENTING.</div>
       </section>
 
-      <InteractiveFieldLab />
+      <div className="afterhours-marquee" aria-hidden="true"><div>NETWORKS IN MOTION <b>✳</b> BUILT TO CONNECT <b>✳</b> SIGNAL OVER NOISE <b>✳</b> NETWORKS IN MOTION <b>✳</b> BUILT TO CONNECT <b>✳</b> SIGNAL OVER NOISE <b>✳</b></div></div>
 
       <section className="kaw-v3-section kaw-v3-focus">
         <div className="kaw-v3-section-label"><span>01 / AREAS OF INTEREST</span><span>WHAT I’M EXPLORING</span></div>
@@ -134,7 +134,9 @@ export default async function HomePage() {
         ) : <div className="empty-panel"><h3>The technical archive is taking shape.</h3></div>}
       </section>
 
-      <InteractiveFieldLab />\n\n      <section className="kaw-v3-contact">
+      <InteractiveFieldLab />\n\n      <InteractiveFieldLab />
+
+      <section className="kaw-v3-contact">
         <div><p className="kaw-v3-overline">04 / NEXT CONNECTION</p><h2>Let’s build<br/><em>something solid.</em></h2><p>For conversations about networking, security, infrastructure, or opportunities.</p></div>
         <Link href="/contact" className="kaw-v3-button kaw-v3-button-primary">Get in touch <span>↗</span></Link>
         <div className="kaw-v3-contact-mark">KAW<span>.</span></div>
