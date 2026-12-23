@@ -57,7 +57,7 @@ export default async function HomePage() {
         <aside className="kaw-hero-panel" aria-label="Current technical focus">
           <div className="kaw-panel-topline">
             <span>FIELD INDEX</span>
-            <span>01—04</span>
+            <span>01—05</span>
           </div>
           <p className="kaw-panel-heading">Current focus</p>
           <ol>
