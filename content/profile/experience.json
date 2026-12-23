@@ -12,7 +12,9 @@
     "responsibilities": [
       "Assist with Cisco switch configuration, including VLANs, inter-VLAN connectivity, and IP/port assignments.",
       "Support Fortinet and Palo Alto firewall configuration, policy work, installation, and troubleshooting under senior engineer guidance.",
-      "Participate in onsite implementation, preventive maintenance, and technical verification."
+      "Perform on-site preventive maintenance across multiple customer sites using company-defined PM checklists, including routine equipment checks and documentation.",
+      "Access network switches and FortiGate firewalls to export and collect device configurations for backup and maintenance records.",
+      "Participate in onsite implementation and technical verification."
     ],
     "technologies": [
       "Cisco Networking",
