@@ -1,4 +1,4 @@
-const DATE_ONLY_PATTERN = /^(\\d{4})-(\\d{2})-(\\d{2})$/;
+const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 function getDateParts(value: string) {
   const match = DATE_ONLY_PATTERN.exec(value);
