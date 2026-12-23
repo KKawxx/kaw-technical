@@ -34,17 +34,17 @@ export default async function HomePage() {
   return (
     <main className="kaw-v3-home">
       <section className="kaw-v3-cover">
-        <div className="kaw-v3-cover-grid" aria-hidden="true" />
+        <div className="kaw-v3-cover-grid" aria-hidden="true" /><div className="afterhours-orbit" aria-hidden="true"><span>AFTER</span><span>HOURS</span><i>東京 — BANGKOK</i></div>
         <div className="kaw-v3-cover-meta">
           <span>INDEPENDENT FIELD JOURNAL</span>
           <span>VOL. 02 / BANGKOK / 2026</span>
         </div>
         <div className="kaw-v3-cover-main">
           <div className="kaw-v3-intro">
-            <p className="kaw-v3-overline">NETWORK / SECURITY / INFRASTRUCTURE</p>
-            <p className="kaw-v3-fullname">{profile.name}</p>
-            <h1>{profile.displayName}<span>.</span></h1>
-            <p className="kaw-v3-role">{profile.headline}</p>
+            <p className="kaw-v3-overline"><span className="afterhours-live">●</span> NETWORK ENGINEER / SYSTEMS IN MOTION</p>
+            <p className="kaw-v3-fullname">A FIELD JOURNAL BY {profile.name?.toUpperCase()}</p>
+            <h1><span className="afterhours-kicker">THE</span>{profile.displayName}<span className="afterhours-period">.</span></h1>
+            <p className="kaw-v3-role">{profile.headline}<span className="afterhours-slash"> / </span><em>AFTER HOURS EDITION</em></p>
             <p className="kaw-v3-summary">{profile.introduction}</p>
             <div className="kaw-v3-actions">
               <Link className="kaw-v3-button kaw-v3-button-primary" href="/projects">Explore selected work <span>↗</span></Link>
@@ -54,18 +54,18 @@ export default async function HomePage() {
             <div className="kaw-v3-location"><span>BASED IN</span><strong>{profile.location ?? "Thailand"}</strong></div>
           </div>
           <aside className="kaw-v3-field-card">
-            <div className="kaw-v3-card-head"><span>FIELD RECORD / 001</span><span>● LIVE</span></div>
-            <div className="kaw-v3-card-symbol" aria-hidden="true">K<span>.</span></div>
-            <div className="kaw-v3-card-caption">CURRENT TECHNICAL FOCUS</div>
+            <div className="kaw-v3-card-head"><span>AFTER HOURS / VISUAL STUDY</span><span>01—04</span></div>
+            <div className="afterhours-poster" aria-label="Abstract retro-futurist city poster"><div className="poster-sun"/><div className="poster-scanlines"/><div className="poster-skyline"><i/><i/><i/><i/><i/><i/><i/></div><strong>夜<br/>の<br/>信号</strong><small>NO. 001 — SIGNALS IN THE CITY</small><b>KAW / 26</b></div>
+            <div className="kaw-v3-card-caption">FREQUENCY / 13.7566° N</div>
             <ol>
               {interests.currentFocus.slice(0, 5).map((item, index) => (
                 <li key={item}><span>0{index + 1}</span><strong>{item}</strong></li>
               ))}
             </ol>
-            <div className="kaw-v3-card-foot"><span>OBSERVE / CONFIGURE / VERIFY</span><span>TH–13.7°N</span></div>
+            <div className="kaw-v3-card-foot"><span>ENGINEER BY DAY / OBSERVER BY NIGHT</span><span>EST. 2026</span></div>
           </aside>
         </div>
-        <div className="kaw-v3-cover-foot"><span>COMPUTER ENGINEERING / SYSTEM INTEGRATION</span><span>SCROLL TO EXPLORE ↓</span></div>
+        <div className="kaw-v3-cover-foot"><span>COMPUTER ENGINEERING / SYSTEM INTEGRATION</span><span>KEEP MOVING — THERE IS MORE BELOW ↓</span></div>
       </section>
 
       <section className="kaw-v3-strip" aria-label="Portfolio overview">
@@ -134,7 +134,7 @@ export default async function HomePage() {
         ) : <div className="empty-panel"><h3>The technical archive is taking shape.</h3></div>}
       </section>
 
-      <section className="kaw-v3-contact">
+      <InteractiveFieldLab />\n\n      <section className="kaw-v3-contact">
         <div><p className="kaw-v3-overline">04 / NEXT CONNECTION</p><h2>Let’s build<br/><em>something solid.</em></h2><p>For conversations about networking, security, infrastructure, or opportunities.</p></div>
         <Link href="/contact" className="kaw-v3-button kaw-v3-button-primary">Get in touch <span>↗</span></Link>
         <div className="kaw-v3-contact-mark">KAW<span>.</span></div>
