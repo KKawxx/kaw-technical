@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "mfu-computer-engineering",
+    "institution": "Mae Fah Luang University",
+    "degree": "Bachelor's Degree",
+    "major": "Computer Engineering",
+    "startDate": "2022",
+    "endDate": "2026",
+    "gpax": 3.42
+  }
+]
