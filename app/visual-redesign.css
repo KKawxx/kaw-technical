@@ -364,3 +364,18 @@ body{background:#101214;color:var(--ah-paper)}
 @media(max-width:800px){.blood-map-layout,.blood-lab-layout{grid-template-columns:1fr}.blood-map-visual{min-height:340px}}
 @media(max-width:560px){.blood-module-head{flex-direction:column}.blood-map,.blood-verification,.blood-contact-composer{padding:1rem;box-shadow:5px 5px 0 rgba(169,68,49,.72)}.blood-map-visual{min-height:310px}.blood-map-node{min-width:108px;padding:.65rem}.blood-map-node strong{font-size:.78rem}.blood-map-node[data-node="routing"]{left:calc(50% - 54px)}.blood-map-node[data-node="switching"]{left:4%}.blood-map-node[data-node="security"]{right:4%}.blood-map-node[data-node="infrastructure"]{right:4%}.blood-map-foot{font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){.blood-map-node{transition:none}}
+
+
+.blood-career{position:relative;margin:clamp(3rem,7vw,6rem) 0;padding:clamp(1.2rem,3vw,2.5rem);border:1px solid var(--ah-line);background:linear-gradient(145deg,#1b2023,#111517);box-shadow:10px 10px 0 rgba(169,68,49,.72)}
+.blood-career-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.blood-career-filters button{padding:.7rem 1rem;border:1px solid var(--ah-line);background:transparent;color:#bcb6aa;font:.6rem var(--font-technical);letter-spacing:.12em;cursor:pointer}
+.blood-career-filters button.active,.blood-career-filters button:hover{background:var(--ah-orange);border-color:var(--ah-orange);color:#17191b}
+.blood-career-list{border-left:1px solid #ed795899;margin-left:.4rem}
+.blood-career-entry{display:grid;grid-template-columns:48px 1fr;gap:1rem;padding:1.2rem 0 2rem 1.2rem}
+.blood-career-index{color:var(--ah-orange);font:.65rem var(--font-technical)}
+.blood-career-period{color:#ed9b7e;font:.58rem var(--font-technical);letter-spacing:.12em}
+.blood-career-entry h3{margin:.35rem 0;font-size:clamp(1.3rem,2.5vw,2rem);letter-spacing:-.05em}
+.blood-career-org{color:#ed9b7e;font-size:.78rem}
+.blood-career-summary,.blood-career-entry li{color:#b7b1a6;line-height:1.75;font-size:.86rem}
+.blood-career-entry ul{padding-left:1.1rem}
+.blood-career-entry .tag-list{margin-top:.8rem}
