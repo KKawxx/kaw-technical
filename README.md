@@ -91,6 +91,8 @@ Run the full sequence before considering a change complete. GitHub Actions runs 
 
 ### AI and engineering instructions
 - AGENTS.md — repository-level coding guidance and generated Next.js agent rules.
+- docs/KAW-WEBSITE-AGENT.md — dedicated role, editorial judgement, privacy boundaries, proactive review, and PR workflow for the KAW Website Agent.
+- docs/KAW-WEBSITE-AGENT-STARTER.md — reusable prompt for starting a ChatGPT session with the website agent.
 - 00-Master-Instructions.md — project-wide AI instructions.
 - 01-Project-Setup.md through 05-Testing-Deployment.md — phase-specific prompts and historical implementation guidance.
 

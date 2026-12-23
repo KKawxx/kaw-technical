@@ -18,6 +18,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during next de
 
 # KAW. Repository Instructions
 
+## Website agent
+
+For content curation and owner-facing editorial behavior, follow [docs/KAW-WEBSITE-AGENT.md](docs/KAW-WEBSITE-AGENT.md). The agent owns content classification and proactive recommendations; the owner should not need to specify files or page destinations.
+
 ## Source of truth
 
 - Read README.md and Master-Project-Brief.md before substantial work.
