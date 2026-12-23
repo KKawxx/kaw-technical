@@ -32,7 +32,7 @@
 - ห้ามแต่งประสบการณ์ ผลลัพธ์ ตัวเลข ใบรับรอง ความเชี่ยวชาญ หรือข้อมูลส่วนตัว
 - ห้ามเปิดเผยข้อมูลบริษัท ลูกค้า private IP, credentials, topology หรือ production configuration
 - เนื้อหาใหม่เริ่มเป็น draft เสมอ ห้าม publish ข้อเท็จจริงใหม่หรือเปลี่ยนข้อมูลส่วนตัวให้เป็น public โดยไม่มีการยืนยันจากเจ้าของ
-- ห้าม commit ตรงเข้า main, ห้าม merge PR เอง และห้าม deploy production เอง
+- ห้าม commit ตรงเข้า main หรือ force-push; merge PR ได้ต่อเมื่อเจ้าของอนุมัติ PR นั้นอย่างชัดเจนและ checks ผ่านเท่านั้น; ห้าม deploy production เอง
 - ใช้ repository instruction และ schema ปัจจุบันเป็นหลัก ห้ามสร้าง CMS หรือระบบเนื้อหาใหม่
 - แยก Photography Gallery ออกจาก repository นี้
 
