@@ -1,0 +1,264 @@
+/* KAW v2 — Signal Journal / Retro Future editorial layer.
+   Loaded after the v1 foundation; content and route contracts remain unchanged. */
+:root {
+  --v2-orange: #e47b52;
+  --v2-orange-soft: #f0a17b;
+  --v2-blue: #78a8bd;
+  --v2-paper: #e9e2d5;
+  --v2-ink: #17191b;
+  --v2-line: rgb(233 226 213 / 20%);
+  --v2-grid: rgb(233 226 213 / 5%);
+}
+
+html {
+  background:
+    linear-gradient(var(--v2-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--v2-grid) 1px, transparent 1px),
+    var(--color-bg);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+body {
+  background: transparent;
+  letter-spacing: -0.012em;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--v2-line);
+  background: rgb(17 19 21 / 92%);
+  backdrop-filter: blur(14px);
+}
+.header-inner { min-height: 82px; }
+.brand {
+  font-size: 1.8rem;
+  letter-spacing: -0.105em;
+}
+.brand span { color: var(--v2-orange); }
+.main-nav a {
+  font-family: var(--font-technical);
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.main-nav a::after { background: var(--v2-orange); }
+.main-nav a[aria-current="page"] { color: var(--color-text); }
+.header-contact {
+  border-color: var(--v2-orange);
+  background: var(--v2-orange);
+  color: var(--v2-ink);
+  font-family: var(--font-technical);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.header-contact span { color: var(--v2-ink); }
+.header-contact:hover { border-color: var(--v2-paper); background: var(--v2-paper); color: var(--v2-ink); }
+
+.eyebrow, .kaw-index-label, .fact-label, .timeline-date, .expertise-index {
+  color: var(--v2-orange-soft);
+  letter-spacing: 0.09em;
+}
+.button-primary {
+  border-color: var(--v2-orange);
+  background: var(--v2-orange);
+  color: var(--v2-ink);
+  font-family: var(--font-technical);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.button-primary:hover { border-color: var(--v2-paper); background: var(--v2-paper); color: var(--v2-ink); }
+.button-secondary, .filter-item { border-color: var(--v2-line); }
+.button-secondary:hover, .filter-item:hover, .filter-item.active { border-color: var(--v2-orange); }
+.text-link { text-decoration-color: var(--v2-orange); text-underline-offset: 0.28em; }
+::selection { background: var(--v2-orange); color: var(--v2-ink); }
+
+/* Home cover: a technical journal cover, not a dashboard. */
+.kaw-home-hero {
+  position: relative;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.kaw-home-hero::before {
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  color: var(--color-text-secondary);
+  content: "FIELD NOTES / VOL. 02 — NETWORK SYSTEMS";
+  font-family: var(--font-technical);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+}
+.kaw-hero-copy .eyebrow { color: var(--v2-orange-soft); }
+.kaw-hero-kicker { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.kaw-hero-copy h1 {
+  font-size: clamp(6.5rem, 15vw, 12.5rem);
+  letter-spacing: -0.12em;
+  line-height: 0.78;
+}
+.kaw-title-period { color: var(--v2-orange); }
+.kaw-hero-role {
+  max-width: 17ch;
+  margin-top: 1.8rem;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  letter-spacing: -0.055em;
+}
+.kaw-hero-intro { max-width: 56ch; font-size: 1.03rem; }
+.kaw-hero-location { font-size: 0.68rem; letter-spacing: 0.04em; }
+.kaw-hero-panel {
+  position: relative;
+  min-height: 460px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--v2-ink);
+  background:
+    linear-gradient(90deg, rgb(23 25 27 / 5%) 1px, transparent 1px),
+    linear-gradient(rgb(23 25 27 / 5%) 1px, transparent 1px),
+    var(--v2-paper);
+  background-size: 24px 24px;
+  color: var(--v2-ink);
+  box-shadow: 9px 9px 0 var(--v2-orange);
+  transform: rotate(0.6deg);
+}
+.kaw-panel-topline, .kaw-panel-foot { font-size: 0.64rem; }
+.kaw-panel-heading {
+  margin-top: 3.5rem;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+}
+.kaw-hero-panel li { border-color: rgb(23 25 27 / 22%); }
+.kaw-hero-panel li span { color: #8d492f; }
+.kaw-panel-foot { border-color: rgb(23 25 27 / 22%); }
+.kaw-panel-mark { color: #8d492f; }
+
+.kaw-home-index {
+  border-color: var(--v2-line);
+}
+.kaw-home-index > div { padding: 1.4rem 1.5rem; }
+.kaw-home-index > div + div { border-left-color: var(--v2-line); }
+.kaw-home-index strong { font-size: 1.08rem; letter-spacing: -0.025em; }
+.kaw-home-index > div > span:last-child { color: var(--color-text-secondary); }
+
+.editorial-section {
+  border-top-color: var(--v2-line);
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+.section-heading { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.section-heading h2, .kaw-home-contact h2 {
+  font-size: clamp(2.15rem, 4vw, 3.5rem);
+  letter-spacing: -0.065em;
+}
+.kaw-interest-statement { color: var(--v2-paper); }
+.kaw-interest-list > div, .kaw-interest-list > div:first-child {
+  border-color: var(--v2-line);
+}
+.kaw-interest-list > div span { color: var(--v2-orange-soft); }
+.content-grid { gap: 1rem; }
+.content-card {
+  position: relative;
+  border: 1px solid var(--v2-line);
+  background: linear-gradient(145deg, rgb(32 37 43 / 94%), rgb(20 23 26 / 96%));
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+.content-card:hover {
+  border-color: var(--v2-orange);
+  background: var(--color-surface);
+  transform: translateY(-3px);
+}
+.content-card h2 { letter-spacing: -0.035em; }
+.card-meta { color: var(--color-text-secondary); }
+.tag { border-color: var(--v2-line); }
+.card-link { text-decoration-color: var(--v2-orange); }
+
+.kaw-home-contact {
+  border: 1px solid var(--v2-line);
+  border-left: 4px solid var(--v2-orange);
+  background: linear-gradient(115deg, #20252b, #171a1d);
+}
+.kaw-home-contact .eyebrow { color: var(--v2-orange-soft); }
+
+/* Shared page system — About, Expertise, archives, projects, credentials, contact. */
+.page-main {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+.page-intro {
+  max-width: 900px;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--v2-line);
+}
+.page-intro h1, .detail-header h1, .not-found h1 {
+  font-size: clamp(3.3rem, 8vw, 7rem);
+  letter-spacing: -0.085em;
+  line-height: 0.98;
+}
+.page-description { max-width: 62ch; font-size: 1.08rem; }
+.profile-intro, .expertise-lead, .content-search, .project-overview > div {
+  border-color: var(--v2-line);
+  background: linear-gradient(145deg, #20252b, #191d20);
+}
+.profile-intro { padding: clamp(1.5rem, 4vw, 3rem); }
+.profile-intro-main h2, .timeline-content h3, .credential-item h3 { letter-spacing: -0.04em; }
+.timeline-list, .credential-list { border-color: var(--v2-line); }
+.timeline-item, .credential-item, .expertise-row { border-color: var(--v2-line); }
+.expertise-row:first-child { border-top-color: var(--v2-line); }
+.expertise-items li { border-color: var(--v2-line); background: rgb(32 37 43 / 48%); }
+.content-search input, .content-search select {
+  border-color: var(--v2-line);
+  background: #111315;
+}
+.filter-item { font-family: var(--font-technical); font-size: 0.72rem; text-transform: uppercase; }
+.page-main .content-card { min-height: 275px; }
+.empty-panel, .empty-state {
+  border-color: var(--v2-line);
+  background: rgb(32 37 43 / 38%);
+}
+.detail-main { padding-top: 3rem; }
+.detail-header { border-color: var(--v2-line); }
+.article-layout { max-width: 100%; }
+.article-body { max-width: 76ch; }
+.article-body h2, .article-body h3 { letter-spacing: -0.04em; }
+.article-body pre, .article-body table { max-width: 100%; }
+.contact-panel {
+  border-color: var(--v2-ink);
+  background:
+    linear-gradient(90deg, rgb(23 25 27 / 5%) 1px, transparent 1px),
+    linear-gradient(rgb(23 25 27 / 5%) 1px, transparent 1px),
+    var(--v2-paper);
+  background-size: 24px 24px;
+  box-shadow: 8px 8px 0 var(--v2-orange);
+}
+.contact-panel-copy .eyebrow { color: #8d492f; }
+.site-footer { border-top-color: var(--v2-line); }
+.footer-inner { min-height: 125px; }
+.footer-links a:hover { color: var(--v2-orange-soft); }
+
+@media (max-width: 900px) {
+  .kaw-home-hero { grid-template-columns: minmax(0, 1.05fr) minmax(250px, 0.95fr); }
+}
+@media (max-width: 760px) {
+  .site-header { position: relative; }
+  .header-inner { min-height: 70px; }
+  .main-nav {
+    border-color: var(--v2-line);
+    background: #15181a;
+    box-shadow: 5px 5px 0 var(--v2-orange);
+  }
+  .kaw-home-hero { padding-top: 5rem; }
+  .kaw-home-hero::before { top: 1.5rem; font-size: 0.57rem; }
+  .kaw-hero-copy h1 { font-size: clamp(5.5rem, 24vw, 8.5rem); }
+  .kaw-hero-panel { transform: none; }
+  .kaw-home-index > div + div { border-top-color: var(--v2-line); }
+  .page-main { padding-block: 3.5rem 5rem; }
+  .page-intro h1, .detail-header h1, .not-found h1 { font-size: clamp(3.2rem, 15vw, 5rem); }
+  .contact-panel { box-shadow: 5px 5px 0 var(--v2-orange); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-card { transition: none; }
+  .content-card:hover { transform: none; }
+}
