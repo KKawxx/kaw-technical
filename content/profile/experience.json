@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "netcare-network-engineer-intern",
+    "company": "NetCare Solutions Co., Ltd.",
+    "position": "Network Engineer Intern",
+    "department": "System Integration (SI)",
+    "employmentType": "Internship",
+    "startDate": "2026-01",
+    "endDate": "2026-04",
+    "current": false,
+    "summary": "Supported onsite and lab-based network integration work under senior engineer guidance.",
+    "responsibilities": [
+      "Assisted with Cisco switch configuration, VLANs, inter-VLAN connectivity, and IP/port assignments.",
+      "Supported Fortinet and Palo Alto firewall configuration, policy work, and troubleshooting.",
+      "Assisted senior engineers with onsite deployment and enterprise network troubleshooting."
+    ],
+    "technologies": [
+      "Cisco Networking",
+      "Fortinet",
+      "Palo Alto Networks"
+    ]
+  }
+]
