@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "id": "hccda-tech-essentials",
+    "name": "HCCDA — Tech Essentials",
+    "provider": "Huawei Cloud",
+    "description": "Foundational learning covering Huawei Cloud infrastructure, storage and networking, security, deployment, databases, and cloud-native concepts."
+  }
+]
