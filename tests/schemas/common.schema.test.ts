@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from "vitest";
 import {
   idSchema,
@@ -30,16 +29,20 @@ describe("Common Schemas", () => {
   });
 
   describe("dateSchema", () => {
-    it("accepts a valid date", () => {
+    it("accepts year, month, and full date precision", () => {
+      expect(dateSchema.safeParse("2022").success).toBe(true);
+      expect(dateSchema.safeParse("2026-01").success).toBe(true);
       expect(dateSchema.safeParse("2026-12-12").success).toBe(true);
     });
 
-    it("rejects an invalid calendar date", () => {
+    it("rejects invalid calendar dates and months", () => {
       expect(dateSchema.safeParse("2026-02-30").success).toBe(false);
+      expect(dateSchema.safeParse("2026-13").success).toBe(false);
     });
 
     it("rejects an incorrect date format", () => {
       expect(dateSchema.safeParse("12/12/2026").success).toBe(false);
+      expect(dateSchema.safeParse("2026-1").success).toBe(false);
     });
   });
 
