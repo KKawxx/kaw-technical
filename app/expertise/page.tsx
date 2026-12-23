@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageShell } from "@/components/layout/page-shell";
 import { getCachedCareerInterests } from "@/lib/content/cached-queries";
+import { NetworkSystemsMap } from "@/components/interactive/network-systems-map";
 
 export const metadata: Metadata = {
   title: "Expertise",
@@ -24,6 +25,8 @@ export default async function ExpertisePage() {
           systems fit together, then documenting the work through labs and technical notes.
         </p>
       </section>
+
+      <NetworkSystemsMap domains={interests.interests} focus={interests.currentFocus} goals={interests.careerGoals} />
 
       <section className="editorial-section expertise-groups">
         <div className="expertise-row">

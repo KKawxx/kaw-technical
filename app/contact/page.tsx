@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageShell } from "@/components/layout/page-shell";
 import { getCachedPersonalProfile } from "@/lib/content/cached-queries";
+import { ContactComposer } from "@/components/interactive/contact-composer";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -73,6 +74,7 @@ export default async function ContactPage() {
           </div>
         )}
       </section>
+      {profile.email ? <ContactComposer email={profile.email} /> : null}
     </PageShell>
   );
 }

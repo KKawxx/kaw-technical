@@ -304,3 +304,78 @@ body{background:#101214;color:var(--ah-paper)}
  .detail-header{padding:1.5rem}.detail-header h1{font-size:clamp(2.8rem,13vw,4.8rem)}
 }
 @media(prefers-reduced-motion:reduce){.main-nav a::before,.content-card,.content-card::before{transition:none}}
+
+
+/* BLOOD-INSPIRED INTERACTION SYSTEM — functional interfaces, not toy demos */
+.blood-map,.blood-verification,.blood-contact-composer{position:relative;margin:clamp(3rem,7vw,6rem) 0;padding:clamp(1.2rem,3vw,2.5rem);border:1px solid var(--ah-line);background:linear-gradient(145deg,#1b2023,#111517);color:var(--ah-paper);box-shadow:10px 10px 0 rgba(169,68,49,.72)}
+.blood-module-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-bottom:1rem}
+.blood-module-head h2{font-size:clamp(2rem,4vw,3.8rem);line-height:.95;letter-spacing:-.07em;margin:0}
+.blood-module-head .eyebrow,.blood-map .eyebrow,.blood-verification .eyebrow,.blood-contact-composer .eyebrow{color:var(--ah-orange);font:.62rem var(--font-technical);letter-spacing:.16em;text-transform:uppercase;margin:0 0 .8rem}
+.blood-module-status{display:flex;align-items:center;gap:.55rem;color:#a9a69e;font:.58rem var(--font-technical);letter-spacing:.12em;white-space:nowrap}
+.blood-module-status i{width:7px;height:7px;border-radius:50%;background:#8dc5a4;box-shadow:0 0 0 4px #8dc5a422}
+.blood-map-intro{max-width:70ch;color:#aaa69c;line-height:1.75;margin:1rem 0 2rem}
+.blood-map-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}
+.blood-map-visual{position:relative;min-height:390px;overflow:hidden;border:1px solid var(--ah-line);background:radial-gradient(ellipse at center,#263037 0%,#14191c 70%)}
+.blood-map-lines{position:absolute;inset:5%;width:90%;height:90%;fill:none;stroke:#ed7958;stroke-width:1.5;stroke-dasharray:5 7;opacity:.5}
+.blood-map-lines-secondary{stroke:#e8e1d5;opacity:.2;stroke-dasharray:2 9}
+.blood-map-node{position:absolute;z-index:2;display:grid;gap:.25rem;min-width:132px;padding:.85rem 1rem;text-align:left;border:1px solid #77766f66;background:#171d21;color:#eee8dc;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.blood-map-node:hover,.blood-map-node.active{transform:translateY(-3px);border-color:var(--ah-orange);background:#2b2927}
+.blood-map-node[data-node="switching"]{left:7%;top:13%}.blood-map-node[data-node="routing"]{left:calc(50% - 66px);top:39%}.blood-map-node[data-node="security"]{right:7%;top:13%}.blood-map-node[data-node="infrastructure"]{right:7%;bottom:12%}
+.blood-node-index{color:var(--ah-orange);font:.55rem var(--font-technical);letter-spacing:.12em}
+.blood-map-node strong{font-size:.9rem}.blood-map-node small{color:#8d918e;font:.53rem var(--font-technical);letter-spacing:.1em}
+.blood-map-core{position:absolute;left:7%;bottom:12%;display:grid;gap:.2rem;color:#eee8dc;font:900 1.2rem var(--font-technical);letter-spacing:-.08em}
+.blood-map-core small{font: .48rem var(--font-technical);letter-spacing:.12em;color:var(--ah-orange)}
+.blood-map-inspector{padding:1.4rem;border:1px solid var(--ah-line);background:#0f1315}
+.blood-map-inspector h3{font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.06em;margin:.2rem 0 .8rem}
+.blood-map-inspector>p:not(.eyebrow){color:#bcb6aa;line-height:1.8}
+.blood-inspector-block{padding:1rem 0;border-top:1px solid var(--ah-line);display:grid;gap:.7rem}
+.blood-inspector-block>span,.blood-map-foot,.blood-assertions-head{color:#ed9b7e;font:.58rem var(--font-technical);letter-spacing:.13em;text-transform:uppercase}
+.blood-inspector-block>div{display:flex;flex-wrap:wrap;gap:.4rem}
+.blood-inspector-block code{padding:.4rem .55rem;border:1px solid #ed795866;color:#f1b093;font-size:.7rem}
+.blood-inspector-block strong{font-size:.82rem;color:#ddd5c8}
+.blood-map-foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding-top:1rem;border-top:1px solid var(--ah-line);color:#99958b}
+.blood-map-note{color:#bcb6aa;font-size:.8rem;margin:.8rem 0 0}
+.blood-lab-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:1rem}
+.blood-lab-controls{display:grid;align-content:start;gap:.8rem;padding:1rem;border:1px solid var(--ah-line);background:#101416}
+.blood-lab-controls label,.blood-contact-composer label{display:grid;gap:.45rem;color:#ed9b7e;font:.58rem var(--font-technical);letter-spacing:.12em;text-transform:uppercase}
+.blood-lab-controls select,.blood-contact-composer input,.blood-contact-composer textarea{width:100%;min-height:46px;padding:.75rem;border:1px solid #55534d;border-radius:0;background:#1a2023;color:#eee8dc;font: .82rem var(--font-geist-sans)}
+.blood-reset{margin-top:.4rem;min-height:44px;border:1px solid var(--ah-orange);background:transparent;color:var(--ah-orange);font:.62rem var(--font-technical);letter-spacing:.12em;cursor:pointer}
+.blood-reset:hover{background:var(--ah-orange);color:#17191b}
+.blood-lab-result{padding:1rem;border:1px solid var(--ah-line);background:#101416}
+.blood-verdict{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;margin-bottom:1rem}
+.blood-verdict.pass{background:#1c332a;border-left:3px solid #8dc5a4}.blood-verdict.fail{background:#3a211e;border-left:3px solid #ed7958}
+.blood-verdict span{font:.62rem var(--font-technical);letter-spacing:.14em}.blood-verdict strong{font:900 2rem var(--font-technical);letter-spacing:-.08em}
+.blood-verdict.pass strong,.pass-text{color:#9bd0ae}.blood-verdict.fail strong,.fail-text{color:#ff9b7f}
+.blood-trace-step{display:grid;grid-template-columns:34px 1fr 20px;gap:.8rem;align-items:start;padding:.85rem 0;border-bottom:1px solid var(--ah-line)}
+.blood-trace-number{color:var(--ah-orange);font:.62rem var(--font-technical)}
+.blood-trace-step strong{font:.62rem var(--font-technical);letter-spacing:.1em}
+.blood-trace-step p{margin:.25rem 0 0;color:#aaa69c;font-size:.78rem;line-height:1.6}
+.blood-trace-step>b{font-size:1rem}.blood-trace-step.pass>b{color:#9bd0ae}.blood-trace-step.fail>b{color:#ff9b7f}
+.blood-assertions{margin-top:1rem;padding:1rem;border:1px solid var(--ah-line);background:#151a1d}
+.blood-assertions-head{display:flex;justify-content:space-between;padding-bottom:.7rem;border-bottom:1px solid var(--ah-line)}
+.blood-assertion{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid #eee8dc16;color:#c6c0b5;font-size:.78rem}
+.blood-assertion strong{font:.58rem var(--font-technical);letter-spacing:.1em}
+.blood-lab-disclaimer{margin:1rem 0 0;color:#85847d;font:.55rem/1.7 var(--font-technical);letter-spacing:.08em}
+.blood-contact-composer{background:#171c20}
+.blood-contact-composer label{margin:1rem 0}
+.blood-contact-composer textarea{resize:vertical;line-height:1.6}
+.blood-compose-link{display:inline-flex;justify-content:space-between;gap:2rem;min-width:220px;padding:1rem;background:var(--ah-orange);color:#17191b;text-decoration:none;font:700 .65rem var(--font-technical);letter-spacing:.1em}
+.blood-contact-composer>p:last-child{color:#918d84;font-size:.72rem;margin:.8rem 0 0}
+@media(max-width:800px){.blood-map-layout,.blood-lab-layout{grid-template-columns:1fr}.blood-map-visual{min-height:340px}}
+@media(max-width:560px){.blood-module-head{flex-direction:column}.blood-map,.blood-verification,.blood-contact-composer{padding:1rem;box-shadow:5px 5px 0 rgba(169,68,49,.72)}.blood-map-visual{min-height:310px}.blood-map-node{min-width:108px;padding:.65rem}.blood-map-node strong{font-size:.78rem}.blood-map-node[data-node="routing"]{left:calc(50% - 54px)}.blood-map-node[data-node="switching"]{left:4%}.blood-map-node[data-node="security"]{right:4%}.blood-map-node[data-node="infrastructure"]{right:4%}.blood-map-foot{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){.blood-map-node{transition:none}}
+
+
+.blood-career{position:relative;margin:clamp(3rem,7vw,6rem) 0;padding:clamp(1.2rem,3vw,2.5rem);border:1px solid var(--ah-line);background:linear-gradient(145deg,#1b2023,#111517);box-shadow:10px 10px 0 rgba(169,68,49,.72)}
+.blood-career-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.blood-career-filters button{padding:.7rem 1rem;border:1px solid var(--ah-line);background:transparent;color:#bcb6aa;font:.6rem var(--font-technical);letter-spacing:.12em;cursor:pointer}
+.blood-career-filters button.active,.blood-career-filters button:hover{background:var(--ah-orange);border-color:var(--ah-orange);color:#17191b}
+.blood-career-list{border-left:1px solid #ed795899;margin-left:.4rem}
+.blood-career-entry{display:grid;grid-template-columns:48px 1fr;gap:1rem;padding:1.2rem 0 2rem 1.2rem}
+.blood-career-index{color:var(--ah-orange);font:.65rem var(--font-technical)}
+.blood-career-period{color:#ed9b7e;font:.58rem var(--font-technical);letter-spacing:.12em}
+.blood-career-entry h3{margin:.35rem 0;font-size:clamp(1.3rem,2.5vw,2rem);letter-spacing:-.05em}
+.blood-career-org{color:#ed9b7e;font-size:.78rem}
+.blood-career-summary,.blood-career-entry li{color:#b7b1a6;line-height:1.75;font-size:.86rem}
+.blood-career-entry ul{padding-left:1.1rem}
+.blood-career-entry .tag-list{margin-top:.8rem}
