@@ -45,7 +45,7 @@ export function InteractiveFieldLab() {
       <div className="field-lab-heading">
         <div>
           <p className="field-lab-kicker">A SMALL SYSTEM, OPEN FOR INSPECTION</p>
-          <h2>Don't just<br/><em>read the signal.</em></h2>
+          <h2>Don&apos;t just<br/><em>read the signal.</em></h2>
         </div>
         <p className="field-lab-intro">A hands-on corner of the portfolio. Change a rule, run a check, and see how the system responds. Inspired by safe systems design and the ideas behind Blood.</p>
       </div>
@@ -80,7 +80,7 @@ export function InteractiveFieldLab() {
           </div>
           <div className="field-code-panel">
             <div className="field-code-head"><span>example.blood</span><span>ILLUSTRATIVE SYNTAX</span></div>
-            <pre><code><span className="code-muted">// Capability contract</span>{"\n"}<span className="code-purple">fn</span> <span className="code-yellow">fetch_status</span>(){"\n"}  <span className="code-purple">needs</span> {"{"}{needsNet ? <span className="code-blue">Net</span> : <span className="code-muted">/* no Net */</span>}{needsFs ? <>, <span className="code-blue">Fs</span></> : null}{"}"}{"\n"}{"{"}{"\n"}  <span className="code-purple">let</span> status = <span className="code-yellow">request</span>(endpoint);{"\n"}  <span className="code-purple">return</span> status;{"\n"}{"}"}</code></pre>
+            <pre><code><span className="code-muted">// Capability contract</span>{"\n"}<span className="code-purple">fn</span> <span className="code-yellow">fetch_status</span>(){"\n"}  <span className="code-purple">needs</span> {"{"}{needsNet ? <span className="code-blue">Net</span> : <span className="code-muted">no Net</span>}{needsFs ? <>, <span className="code-blue">Fs</span></> : null}{"}"}{"\n"}{"{"}{"\n"}  <span className="code-purple">let</span> status = <span className="code-yellow">request</span>(endpoint);{"\n"}  <span className="code-purple">return</span> status;{"\n"}{"}"}</code></pre>
             <div className={missing.length ? "field-check-result denied" : "field-check-result passed"}><span>{missing.length ? "× CONTRACT NOT SATISFIED" : "✓ CONTRACT SATISFIED"}</span><strong>{missing.length ? `Missing capability: ${missing.join(", ")}` : "All declared capabilities are granted."}</strong><small>{missing.length ? "Grant the missing capability or change the function contract." : "In a real compiler, this is a static check — no request is executed here."}</small></div>
           </div>
         </div>}
@@ -114,7 +114,7 @@ export function InteractiveFieldLab() {
         </div>}
         <div className="field-console-foot"><span>EXPERIMENTAL INTERFACE / 001</span><span>OBSERVE → MODIFY → VERIFY</span></div>
       </div>
-      <p className="field-lab-note">The concepts here are educational demonstrations inspired by Blood's published design ideas. This is not the Blood compiler or a Blood runtime.</p>
+      <p className="field-lab-note">The concepts here are educational demonstrations inspired by Blood&apos;s published design ideas. This is not the Blood compiler or a Blood runtime.</p>
     </section>
   );
 }
