@@ -55,7 +55,7 @@ For content curation and owner-facing editorial behavior, follow [docs/KAW-WEBSI
 - Run npm run typecheck, npm run lint, npm run test:run, npm run content:validate, and npm run build as appropriate.
 - For UI changes, verify actual browser rendering at mobile, tablet, and desktop sizes.
 - Report exact command results; never claim a check passed without output.
-- Do not deploy to production without explicit owner approval.
+- Routine factual content PRs may be merged without separate per-PR approval when they are directly supported by owner-provided/verified facts, remain low-risk and within scope, protect confidentiality, and all required checks pass. Ask first for new credentials/achievements, new personal/contact details, unsupported ownership or impact claims, material design-direction changes, deletion of meaningful content, or work beyond the request. After an authorized merge, allow the normal Vercel Git integration to deploy and verify the deployment is READY before claiming it is live.
 
 ## Windows workflow
 
