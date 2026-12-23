@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ContentCard } from "@/components/content/content-card";
 import { PageShell } from "@/components/layout/page-shell";
 import { getCachedProjects } from "@/lib/content/cached-queries";
-import { NetworkVerificationLab } from "@/components/interactive/network-verification-lab";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -60,8 +59,6 @@ export default async function ProjectsPage({
       title="Projects"
       description="Engineering case files documenting objectives, implementation, and verification where those details are ready to share."
     >
-      <NetworkVerificationLab />
-
       <form className="content-search" action="/projects" method="get">
         <label htmlFor="project-search">Search projects</label>
         <div className="content-search-controls">
