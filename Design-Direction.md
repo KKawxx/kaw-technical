@@ -1,71 +1,46 @@
 # Design Direction
-## KAW. Personal Portfolio — Version 1.0
+## KAW. Personal Portfolio — Version 2.0
 
-**Approved direction:** Professional Editorial × Neo-Brutalist Identity  
-**Supporting influences:** Retro Japanese Technical Print × Swiss Technical Editorial  
-**Visual source of truth:** DESIGN_SYSTEM.md
+**Active experimental direction:** Signal / Field Journal × Retro Future  
+**Supporting influences:** Swiss Technical Editorial × Controlled Neo-Brutalism  
+**Visual source of truth:** DESIGN_SYSTEM.md, section 16 (KAW v2 override)
 
-## 1. Brand identity
+## Brand identity
 
 **Wordmark:** KAW.
 
-Brand character:
-- Professional and credible
-- Technical, precise, and evidence-led
-- Editorial rather than corporate-template
-- Distinctive without being noisy
-- Confident, approachable, and readable
+KAW v2 should feel like an independent engineering field journal with the visual energy of a retro-future technical publication. It should be precise, curious, personal, and evidence-led—not a generic SaaS dashboard, cybersecurity landing page, or anime fan page.
 
-The site should feel like a carefully art-directed engineering journal and professional portfolio—not a generic cybersecurity landing page, product dashboard, or experimental art poster.
+## Art direction
 
-## 2. Art direction
+- **Signal / Field Journal:** technical folios, section indices, concise metadata, structured rules, and clear project records.
+- **Retro Future:** warm signal-orange accents, industrial-blue details, warm-paper contrast, print grids, and restrained graphic energy.
+- **Swiss Technical Editorial:** disciplined typography, strong alignment, varied page composition, and generous whitespace.
+- **Controlled Neo-Brutalism:** hard edges, visible rules, and selective offset shadows.
 
-Professional Editorial is the foundation: clear information hierarchy, considered typography, deliberate page rhythm, calm reading widths, factual content, and strong navigation.
+## Color
 
-Neo-Brutalism supplies selected identity cues: visible structural rules, hard borders, square or minimally rounded corners, occasional offset shadows, strong alignment, and assertive typographic hierarchy. These are accents, not a mandate to make every component rough or loud.
+Carbon Black and Deep Graphite remain the dominant surfaces. Warm Paper is reserved for selected editorial panels. Signal Orange (#E47B52) is the expressive accent; Soft Signal Orange (#F0A17B) is used for small accents on dark surfaces. Industrial Blue remains a secondary technical accent. Meaningful text must use verified contrast-safe pairings.
 
-Retro Japanese Technical Print contributes disciplined editorial numbering, compact technical labels, print-inspired blocks, restrained halftone or grid textures, and selective composition. Swiss Technical Editorial contributes typographic order, asymmetrical balance, grid discipline, and generous whitespace.
+## Typography
 
-## 3. Layout and components
+Keep the existing Display, Reading, and Technical roles. The current Geist setup remains provisional until Thai and Latin glyph coverage, mixed-language line wrapping, readability, and browser rendering are verified. Do not add a font dependency as part of the first visual pass.
 
-- Use editorial compositions and varied page structures.
-- Use Bento only when it improves grouping; do not make it the default layout.
-- Prefer clear sections, dividers, strong titles, useful metadata, and selective panels.
-- Cards are appropriate for comparable content items, not as the universal container.
-- Give Knowledge articles a calm, reading-first measure and hierarchy.
-- Use distinctive but predictable navigation and footer behavior.
-- Maintain a clear responsive layout at all viewport sizes.
+## Page intent
 
-## 4. Color and typography
+- **Home:** a field-journal cover with a memorable typographic identity and an indexed technical-focus panel.
+- **About:** a factual personal and professional record with clear chronology.
+- **Expertise:** a learning map that distinguishes interests and active study from verified hands-on experience.
+- **Knowledge:** a searchable technical archive.
+- **Projects:** engineering case files with factual scope and evidence.
+- **Certifications:** a verifiable record that distinguishes credentials, training, courses, and achievements.
+- **Contact:** a concise, trustworthy next step.
+- **Detail routes:** reading-first layouts with comfortable code and table handling.
 
-The Portfolio uses the Carbon Black / Deep Graphite / Warm Paper palette, with Signal Red as the signature accent and Industrial Blue as a technical accent. Muted Mustard and Dusty Magenta are rare supporting colors. Refer to Brand-Color-System.md for the allowed contrast pairings.
+## Motion and imagery
 
-Typography has Display, Reading, and Technical roles. IBM Plex families are candidates, not a locked choice. The existing Geist setup remains provisional until Thai and Latin glyph behavior, readability, loading, and screenshots are checked.
+Motion is short, purposeful, and nonessential. Respect `prefers-reduced-motion`. Use original diagrams, owner-approved project visuals, and restrained print textures. Do not use copyrighted characters, manga panels, logos, or recognizable artwork as decoration.
 
-## 5. Motion and imagery
+## Architecture and boundaries
 
-- Keep motion purposeful, short, and nonessential to understanding.
-- Respect prefers-reduced-motion.
-- Use original diagrams, real project visuals approved for publication, and restrained print textures.
-- Do not use copyrighted anime characters, logos, or artwork as decoration.
-- Do not use generic stock cybersecurity imagery, glowing circuit backgrounds, excessive gradients, or glassmorphism.
-
-## 6. Page intent
-
-- **Home:** establish the professional identity and focus quickly; use one memorable typographic composition, then evidence and selected work.
-- **About:** human, direct, and factual; prioritize biography, education, and experience.
-- **Expertise:** explain capabilities through evidence and context, not unsupported proficiency meters.
-- **Knowledge index:** technical archive that is easy to scan and filter.
-- **Knowledge detail:** reading-first technical publication with strong code, table, and figure treatment.
-- **Projects index/detail:** engineering case files; explain objective, role, implementation, verification, and results only where supported by facts.
-- **Certifications:** structured and verifiable; distinguish certifications from training and courses.
-- **Contact:** clear, minimal, and trustworthy; never invent contact methods.
-
-## 7. Hard boundaries
-
-- Professional credibility and accessibility outrank decoration.
-- Preserve Next.js, TypeScript, JSON/MDX, Zod, loader/query, route, and security contracts.
-- Do not change content schemas to satisfy a visual component.
-- Do not invent personal or project facts.
-- Do not add Gallery routes or features to this repository.
-- DESIGN_SYSTEM.md overrides older visual descriptions when they conflict.
+Preserve Next.js App Router, React, TypeScript, JSON/MDX, Zod, cached content queries, route behavior, search, filters, metadata, and MDX security restrictions. Do not add Gallery features to this repository. Do not invent facts, metrics, credentials, project outcomes, or contact details. Do not merge or deploy without explicit owner approval.

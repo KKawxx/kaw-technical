@@ -303,3 +303,40 @@ If a supporting document conflicts with this file, this file wins and the suppor
 The Photography Gallery is a separate future project with its own repository, deployment, subdomain, brief, and art direction. It may be more experimental and image-first. It is not a route or feature of the Portfolio.
 
 Do not add Gallery routes, components, navigation, content models, assets, or deployment configuration to this repository. Revisit the Gallery only when the owner explicitly starts that separate project.
+
+
+---
+
+## 16. KAW v2 art-direction override — Signal Journal × Retro Future
+
+**Status:** Active experimental direction on `feat/kaw-v2-redesign`. This section supersedes the v1 art-direction choices where they conflict, while all accessibility, factuality, architecture, and content-safety rules above remain in force.
+
+The v2 identity combines:
+- **Signal / Field Journal:** engineering log structure, folios, technical labels, strong editorial rules, and evidence-led content.
+- **Retro Future:** restrained warm-orange and industrial-blue energy, print-inspired grids, and selective warm-paper panels.
+- **Swiss Technical Editorial:** disciplined alignment, varied page compositions, generous whitespace, and clear reading measures.
+- **Controlled Neo-Brutalism:** square geometry, visible rules, and a few hard shadows used as signature elements.
+
+### v2 color extension
+
+Keep Carbon Black, Deep Graphite, Warm Paper, Primary Text, Secondary Text, Signal Red, and Industrial Blue as the foundation. Add:
+- Signal Orange `#E47B52` — primary expressive accent for selected calls to action, active markers, and identity details.
+- Soft Signal Orange `#F0A17B` — readable small accents on dark surfaces.
+- Paper Ink `#17191B` — text and rules on Warm Paper panels.
+
+Do not use Signal Orange as a substitute for body text. Meaningful text must use contrast-safe foreground/background pairs. Recheck the rendered combination before release.
+
+### v2 composition rules
+
+- Home should read like the cover of a technical field journal, with one oversized identity statement and a warm-paper technical index panel.
+- About and credentials should use chronological editorial records.
+- Expertise should read as a learning map, not a skill-rating dashboard.
+- Knowledge and Projects remain scannable archives with search/filter behavior intact.
+- Detail pages prioritize long-form reading and code legibility.
+- Contact remains concise and factual.
+- Use print grids and folio labels as low-contrast structure, never as text backgrounds.
+- Do not use copyrighted anime characters, logos, or artwork; retro influence comes from composition, palette, and typography.
+
+### Implementation boundary
+
+The v2 layer is additive in `app/v2.css`, loaded after the existing foundation. Do not remove the established content components or rewrite data contracts to achieve a visual effect. The layer must remain reversible until responsive and accessibility review is complete.

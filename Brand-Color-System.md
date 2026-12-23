@@ -98,3 +98,23 @@ Rules:
 ## 6. Gallery separation
 
 The future Photography Gallery will define its own palette in its own repository. Do not implement its palette or theme in the Portfolio.
+
+
+## 7. KAW v2 extension — Signal Journal × Retro Future
+
+The v2 art direction adds a restrained orange accent without replacing the approved foundation palette.
+
+| Token | Value | Intended use |
+|---|---|---|
+| Signal Orange | #E47B52 | Primary expressive accent, selected calls to action, identity markers |
+| Soft Signal Orange | #F0A17B | Small accent text and indices on dark surfaces |
+| Paper Ink | #17191B | Text and structural rules on Warm Paper |
+
+Usage:
+- Carbon Black and Deep Graphite remain dominant.
+- Warm Paper remains a selective contrast surface.
+- Signal Orange is an accent, not a default body-text color.
+- Soft Signal Orange is intended for short metadata on dark surfaces; verify contrast at the rendered size.
+- Paper Ink is reserved for text and rules on Warm Paper.
+- Industrial Blue remains a secondary technical accent.
+- Recheck contrast for every actual foreground/background pairing, including hover, focus, and disabled states.
