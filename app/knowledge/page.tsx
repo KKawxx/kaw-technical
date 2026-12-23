@@ -29,7 +29,7 @@ export default async function KnowledgePage({
   const allItems = await getCachedKnowledge();
 
   const rawQuery = (params.q ?? "").trim().slice(0, 100);
-  const commandTokens = rawQuery.split(/\\s+/).filter(Boolean);
+  const commandTokens = rawQuery.split(/\s+/).filter(Boolean);
   const typeCommand = commandTokens.find((token) => token.toLowerCase().startsWith("type:"))?.slice(5).toLowerCase();
   const tagCommand = commandTokens.find((token) => token.toLowerCase().startsWith("tag:"))?.slice(4).toLowerCase();
   const selectedTypeCandidate = params.type ?? typeCommand;
