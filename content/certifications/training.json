@@ -4,5 +4,11 @@
     "name": "HCCDA — Tech Essentials",
     "provider": "Huawei Cloud",
     "description": "Foundational learning covering Huawei Cloud infrastructure, storage and networking, security, deployment, databases, and cloud-native concepts."
+  },
+  {
+    "id": "fortigate-76-operator",
+    "name": "FortiGate 7.6 Operator (Self-Paced)",
+    "provider": "Fortinet Training",
+    "description": "Self-paced operator training for FortiGate firewall administration and operation."
   }
 ]
