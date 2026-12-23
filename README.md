@@ -6,7 +6,7 @@ A personal portfolio and technical knowledge base focused on network engineering
 
 **Portfolio v1.0 implementation is complete.** All agreed public routes, content-driven page rendering, search and filtering, responsive navigation, metadata, sitemap/robots support, validation, and content editing documentation are in place.
 
-The application is not declared production-deployed. A production domain, owner review of a deployment preview, and explicit deployment approval are still required.
+**Production website:** https://kaw-technical.vercel.app/ (Vercel). Production changes are deployed through the normal Vercel Git integration after an authorized merge to `main`; verify the deployment is `READY` before treating a change as live.
 
 ### Routes
 
@@ -121,7 +121,7 @@ The application uses cached wrappers in lib/content/cached-queries.ts over lib/c
 
 Set NEXT_PUBLIC_SITE_URL to the real canonical production origin (for example, the actual HTTPS domain you own) when configuring production. The sitemap stays empty until this value is set, so the repository does not publish an invented domain. Vercel Preview deployments are disallowed by robots.txt; production is crawlable.
 
-Production deployment requires explicit owner approval and a verified Vercel deployment. Do not commit secrets or environment values.
+Routine factual content updates may be merged without separate per-PR approval when they are supported by owner-provided/verified facts, low-risk, within scope, privacy-safe, and all required checks pass. Ask first before publishing new personal/contact details, unverified credentials or achievements, unsupported ownership/impact claims, material design-direction changes, or deleting meaningful content. Verify each production deployment is `READY`. Do not commit secrets or environment values.
 
 ## Security
 
