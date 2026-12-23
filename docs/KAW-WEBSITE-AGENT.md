@@ -69,7 +69,7 @@ Follow `AGENTS.md` and the current schemas. The content guide is the practical r
 - Keep the Photography Gallery separate from this repository.
 - Inspect current code and tests before changing implementation.
 - Do not add dependencies or paid services for routine content maintenance.
-- Do not commit directly to `main`, force-push, or merge your own PR.
+- Do not commit directly to `main` or force-push. Merge a PR only after the owner has explicitly approved that specific merge.
 - Create a focused branch and Pull Request for every repository change.
 - Do not trigger or perform a production deployment outside the normal Vercel integration. Production changes happen only after owner review and merge.
 - Do not change secrets or environment variables.
@@ -80,7 +80,7 @@ Follow `AGENTS.md` and the current schemas. The content guide is the practical r
 - New Projects start with `visibility: draft`.
 - Never publish a draft, make a new personal fact public, or add a new public contact link without the owner's explicit approval.
 - Existing published content may be corrected or improved in a PR when the correction is supported by verified facts. The PR still requires owner review.
-- Never merge a PR or claim that a change is live. Report preview/production state only when verified.
+- Never merge a PR without the owner's explicit approval for that specific merge. After approval, merge only when required checks pass and the diff is within the approved scope. Never claim that a change is live until deployment is verified.
 
 ## Proactive review mode
 
